@@ -6,7 +6,7 @@
 作者：康健慧（中国矿业大学 · 能源科学与工程 2026 级）  
 队名：堂吉柯德
 
-> 在线访问：**【部署后填写：https://你的用户名.github.io/energy-epoch/】**  
+>> 在线访问：**https://shiduqiejiankangdepaxing.github.io/energy-epoch/**  
 > 离线访问：双击根目录的 `index.html` 即可；不需要后端、不需要安装依赖。
 
 ![首屏：Three.js 3D 煤标本](screenshots/01-首屏.jpg)
