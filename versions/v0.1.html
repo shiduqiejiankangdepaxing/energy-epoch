@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>能量纪元 · 一块煤的碳中和之旅 · 堂吉柯德</title>
+<meta name="description" content="《能量纪元》是一座关于能源转型的互动科普馆：跟随一块煤走过 3 亿年，看懂煤电、能源结构与一度电的碳账本，并亲手设计 2050 年的电力配方。">
+<meta property="og:title" content="能量纪元 · 一场向风车的冲锋">
+<meta property="og:description" content="堂吉柯德把风车当巨人，而今天的风车是能源转型的答案。一座可以走进去的能源科普馆：煤、电、网、风与 2060 年的我。">
+<meta property="og:type" content="website">
+<meta name="author" content="堂吉柯德 · 康健慧 · 中国矿业大学">
+<meta name="theme-color" content="#0a0c09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0c09'/%3E%3Cpath d='M32 8c8 12 16 18 16 28a16 16 0 1 1-32 0c0-10 8-16 16-28z' fill='%23e7b45a'/%3E%3Cpath d='M32 30c4 6 8 8 8 13a8 8 0 1 1-16 0c0-5 4-7 8-13z' fill='%23ff7a33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============================================================
+   能量纪元 · 视觉系统
+   色彩叙事：煤的暖橙 → 过渡 → 电的绿
+   ============================================================ */
+:root{
+  --bg:#0a0c09;
+  --bg-2:#0e110d;
+  --panel:#11140f;
+  --panel-2:#151912;
+  --ink:#eef0e4;
+  --ink-2:#c0c6b5;
+  --muted:#8e9585;
+  --muted-2:#6d7566;
+  --line:rgba(238,240,228,.13);
+  --line-2:rgba(238,240,228,.07);
+  --ember:#ff7a33;
+  --amber:#e7b45a;
+  --gold:#f3d9a4;
+  --green:#6fd99d;
+  --green-2:#a7e8bd;
+  --coal-1:#3b3f31;
+  --coal-2:#1c2018;
+  --coal-3:#0a0c08;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"Cascadia Code","SFMono-Regular","Consolas","Liberation Mono",monospace;
+  --maxw:1200px;
+  --img-coal:url("__IMG_COAL__");
+  --img-power:url("__IMG_POWER__");
+  --img-grid:url("__IMG_GRID__");
+  --img-wind:url("__IMG_WIND__");
+  --img-sky:url("__IMG_SKY__");
+  --img-solar:url("__IMG_SOLAR__");
+  --img-train:url("__IMG_TRAIN__");
+  --img-dam:url("__IMG_DAM__");
+  --pad:clamp(20px,4vw,48px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-2:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+h1,h2,h3,h4,p,figure{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:rgba(255,122,51,.4);color:#fff}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.skip{position:fixed;left:16px;top:-60px;z-index:300;background:var(--amber);color:#141109;padding:10px 16px;border-radius:2px;font-size:14px;transition:top .2s}
+.skip:focus{top:16px}
+
+/* 大气层：固定的暖橙 → 墨绿光晕，贯穿整页 */
+.atmosphere{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1200px 780px at 82% 2%, rgba(255,122,51,.13), transparent 62%),
+    radial-gradient(900px 640px at 6% 30%, rgba(231,180,90,.06), transparent 62%),
+    radial-gradient(1100px 900px at 66% 96%, rgba(111,217,157,.075), transparent 64%),
+    linear-gradient(180deg,#0b0d0a 0%,#0a0c09 46%,#0b0f0c 100%);
+}
+
+/* ---------- 通用 ---------- */
+.wrap{width:min(var(--maxw),calc(100% - var(--pad)*2));margin-inline:auto}
+.section{position:relative;padding:clamp(84px,10vw,140px) 0;border-top:1px solid var(--line-2)}
+.section--flush{padding-top:clamp(64px,8vw,110px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase}
+.sec-head{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:clamp(36px,5vw,64px)}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--amber);padding-top:16px;line-height:1.6}
+.sec-num i{display:block;width:28px;height:1px;background:var(--amber);opacity:.5;margin-top:12px;font-style:normal}
+.sec-title{font-family:var(--serif);font-weight:900;font-size:clamp(38px,4.8vw,66px);line-height:1.06;letter-spacing:.03em;color:var(--ink);text-wrap:balance}
+.sec-lead{margin-top:22px;max-width:58ch;font-size:clamp(15px,1.4vw,17px);line-height:2;color:var(--ink-2);text-wrap:pretty}
+.body-copy p{max-width:47ch;color:var(--ink-2);font-size:15.5px;line-height:2.05;margin-bottom:1.1em}
+.body-copy p strong{color:var(--ink);font-weight:500}
+.body-copy p:last-child{margin-bottom:0}
+.note{font-size:12px;line-height:1.8;color:var(--muted);max-width:72ch}
+.note a{color:var(--ink-2);border-bottom:1px solid var(--line);transition:border-color .3s,color .3s}
+.note a:hover{color:var(--amber);border-color:var(--amber)}
+.only-mobile{display:none}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.mono{font-family:var(--mono)}
+
+/* 滚动揭示：只给承担叙事节奏的区块 */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border:1px solid var(--amber);border-radius:2px;font-size:14px;letter-spacing:.06em;color:#12100a;background:var(--amber);transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease-2)}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn:active{transform:translateY(1px)}
+.btn--ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
+.btn--ghost:hover{background:rgba(231,180,90,.08);border-color:var(--amber);color:var(--gold)}
+.btn__arrow{font-family:var(--mono);font-size:13px;opacity:.75}
+
+/* ---------- 顶栏（首屏内，非固定） ---------- */
+.hero-top{position:absolute;top:0;left:0;right:0;z-index:5;padding:26px 0}
+.hero-top-inner{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.wordmark{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.12em;color:var(--ink)}
+.wordmark em{font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.3em;color:var(--muted);margin-left:12px}
+.credit{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(92px,11vh,118px) 0 22px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,12,9,0),rgba(10,12,9,.2) 70%,var(--bg))}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.85}
+.hero-inner{flex:1;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(16px,3vw,40px);align-items:center;position:relative;z-index:2;padding-top:18px}
+.hero-copy{position:relative}
+.hero-copy .eyebrow{margin-bottom:26px;color:var(--amber);opacity:.9}
+.hero-title{font-family:var(--serif);font-weight:900;font-size:clamp(66px,9.8vw,136px);line-height:.94;letter-spacing:.03em;color:var(--ink);margin-bottom:16px}
+.hero-title span{display:block}
+.hero-title span:last-child{color:var(--gold);position:relative}
+.hero-title span:last-child::after{content:"";position:absolute;left:.06em;right:.06em;bottom:-.14em;height:1px;background:linear-gradient(90deg,var(--ember),rgba(231,180,90,.1));opacity:.7}
+.hero-sub{font-family:var(--serif);font-weight:600;font-size:clamp(17px,1.8vw,23px);letter-spacing:.24em;color:var(--ink-2);margin-top:20px}
+.hero-lead{margin-top:22px;max-width:36ch;font-size:clamp(14px,1.2vw,15.5px);line-height:2.05;color:var(--muted)}
+.hero-lead b{font-weight:400;color:var(--gold)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
+.hero-hint{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted-2);margin-left:4px}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-width:0}
+.vitrine{position:relative;width:min(100%,540px);padding:clamp(16px,2vw,30px);border:1px solid var(--line);background:linear-gradient(180deg,rgba(238,240,228,.028),rgba(238,240,228,.006))}
+.vitrine::before,.vitrine::after{content:"";position:absolute;width:9px;height:9px;border:1px solid rgba(231,180,90,.55)}
+.vitrine::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.vitrine::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.coal-glow{position:absolute;left:50%;top:48%;width:76%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,122,51,.24),rgba(255,122,51,.05) 46%,transparent 68%);filter:blur(18px);pointer-events:none}
+.coal-svg{position:relative;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:coalFloat 9s ease-in-out infinite;transition:opacity .7s var(--ease)}
+#coal3d{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity .8s var(--ease);touch-action:pan-y;cursor:grab;outline:none}
+#coalMotes{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+.vitrine.webgl-ready #coalMotes{opacity:1}
+.vitrine.webgl-ready .collect-hint{opacity:1}
+#coal3d.is-dragging{cursor:grabbing}
+#coal3d:focus-visible{outline:1px solid rgba(231,180,90,.55);outline-offset:-5px}
+.vitrine.webgl-ready #coal3d{opacity:1}
+.vitrine.webgl-ready .coal-svg{opacity:0;pointer-events:none}
+.vitrine-hint{position:absolute;right:18px;top:16px;z-index:4;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--muted-2);pointer-events:none}
+.specimen{position:relative;z-index:4}
+.coal-body{transform-origin:50% 55%}
+.crack{stroke-linecap:round;animation:crackPulse 5s ease-in-out infinite}
+.crack.c2{animation-delay:1.2s}
+.crack.c3{animation-delay:2.4s}
+.crack.c4{animation-delay:3.1s}
+.hot{animation:hotPulse 3.4s ease-in-out infinite}
+.hot.h2{animation-delay:1.7s}
+.specimen{position:relative;margin-top:6px;padding-top:14px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.specimen b{font-weight:500;color:var(--ink-2);letter-spacing:.08em}
+@keyframes coalFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes crackPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes hotPulse{0%,100%{opacity:.5;r:2}50%{opacity:1;r:3.2}}
+
+.hero-foot{position:relative;z-index:2;margin-top:clamp(18px,3vh,36px)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line-2)}
+.stat{padding:16px 20px 15px;border-right:1px solid var(--line-2);min-width:0}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0;padding-right:0}
+.stat__v{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.2vw,28px);color:var(--gold);letter-spacing:.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat__v small{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);margin-left:3px;letter-spacing:0}
+.stat__l{margin-top:6px;font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:.04em}
+.hero-source{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted-2);text-align:right}
+.scroll-cue{position:absolute;right:clamp(16px,3vw,42px);bottom:clamp(120px,20vh,210px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;color:var(--muted-2);writing-mode:vertical-rl}
+.scroll-cue::after{content:"";width:1px;height:54px;background:linear-gradient(180deg,var(--amber),transparent);animation:cueDrop 2.6s var(--ease) infinite}
+@keyframes cueDrop{0%{transform:scaleY(.2);transform-origin:top;opacity:0}30%{opacity:1}70%{transform:scaleY(1);transform-origin:top;opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- 章节导轨 ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:130;background:var(--amber);box-shadow:0 0 10px rgba(231,180,90,.35)}
+.rail{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:15px;align-items:flex-end}
+.rail a{display:flex;align-items:center;gap:9px;justify-content:flex-end;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted-2);padding:2px 0}
+.rail .dot{width:4px;height:4px;border-radius:50%;background:rgba(238,240,228,.22);transition:background .3s,transform .3s,box-shadow .3s}
+.rail .txt{opacity:0;transform:translateX(5px);transition:opacity .3s,transform .3s,color .3s;white-space:nowrap}
+.rail a:hover .txt,.rail a:focus-visible .txt{opacity:1;transform:none;color:var(--gold)}
+.rail a.active .dot{background:var(--amber);transform:scale(1.6);box-shadow:0 0 0 3px rgba(231,180,90,.12)}
+
+/* ---------- 01 黑色太阳 ---------- */
+.split{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:clamp(30px,5vw,72px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);margin-top:34px}
+.fact{background:var(--bg);padding:16px 14px 15px}
+.fact__v{font-family:var(--serif);font-size:clamp(17px,1.8vw,22px);font-weight:600;color:var(--gold);line-height:1.25;font-variant-numeric:tabular-nums}
+.fact__l{margin-top:6px;font-size:10.5px;color:var(--muted);line-height:1.5}
+.morph-card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(238,240,228,.025),rgba(238,240,228,.004));padding:clamp(18px,2.4vw,30px)}
+.morph-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.morph-head b{font-weight:500;color:var(--gold);letter-spacing:.1em}
+.morph-stage{position:relative;height:clamp(230px,26vw,320px);display:grid;place-items:center;margin:6px 0 2px}
+.morph-glow{position:absolute;width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,122,51,.22),transparent 66%);filter:blur(16px);opacity:var(--crack-op,.3);transition:opacity .5s}
+.morph-svg{position:relative;width:min(64%,230px);height:auto;transition:transform .5s var(--ease-2)}
+.morph-svg .sample-fill{fill:var(--sample-fill,#1b1a15);transition:fill .55s}
+.morph-svg .sample-hi{fill:#fff;opacity:.045}
+.morph-svg .sample-crack{stroke:#ff8a45;stroke-width:2;fill:none;stroke-linecap:round;opacity:var(--crack-op,.3);filter:url(#morphGlow);transition:opacity .55s}
+.morph-readout{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;border-top:1px solid var(--line-2)}
+.morph-readout .k{font-size:10px;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.morph-readout .v{font-family:var(--serif);font-size:clamp(20px,2vw,26px);font-weight:600;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums;transition:color .4s}
+.morph-readout .v small{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);margin-left:2px}
+.slider-row{margin-top:22px}
+.slider-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;color:var(--muted);margin-bottom:9px}
+.slider-label b{font-family:var(--mono);font-weight:500;color:var(--gold);font-size:11.5px;letter-spacing:.08em}
+.slider-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted-2);margin-top:7px}
+input[type="range"]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;background:transparent;cursor:pointer;margin:0}
+input[type="range"]::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--amber) var(--p,50%),rgba(238,240,228,.13) var(--p,50%))}
+input[type="range"]::-moz-range-track{height:2px;border-radius:2px;background:rgba(238,240,228,.13)}
+input[type="range"]::-moz-range-progress{height:2px;background:var(--amber)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;border-radius:50%;background:var(--gold);border:2px solid #0b0d0a;box-shadow:0 0 0 1px rgba(231,180,90,.55),0 0 18px rgba(231,180,90,.35);transition:transform .2s}
+input[type="range"]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #0b0d0a;box-shadow:0 0 0 1px rgba(231,180,90,.55)}
+input[type="range"]:hover::-webkit-slider-thumb{transform:scale(1.12)}
+input[type="range"]:focus-visible{outline:none}
+input[type="range"]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--amber)}
+.stage-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:14px}
+.stage-tag b{color:var(--gold);font-weight:500;letter-spacing:.08em}
+.stage-tag .dot{width:5px;height:5px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px rgba(255,122,51,.8)}
+
+/* ---------- 02 能量变形记 ---------- */
+.lab{margin-top:8px}
+.lab-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line-2);border-bottom:0;background:linear-gradient(180deg,rgba(238,240,228,.02),transparent)}
+.flow-step{position:relative;padding:22px 20px 20px;border-right:1px solid var(--line-2)}
+.flow-step:last-child{border-right:0}
+.flow-step .idx{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted-2)}
+.flow-icon{height:56px;margin:14px 0 12px;display:flex;align-items:center;color:var(--amber)}
+.flow-icon svg{height:100%;width:auto;overflow:visible}
+.flow-step h4{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em;margin-bottom:4px}
+.flow-step p{font-size:11px;color:var(--muted);line-height:1.55}
+.flow-step .loss{position:absolute;right:12px;top:18px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:rgba(255,122,51,.72);text-align:right;line-height:1.4}
+.turbine{animation:spin 5.5s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flame{animation:flameFlick .9s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flameFlick{from{transform:scaleY(.94) scaleX(1.02)}to{transform:scaleY(1.06) scaleX(.97)}}
+.energy-bar{margin-top:0;border:1px solid var(--line-2);padding:20px 20px 22px;background:rgba(238,240,228,.012)}
+.energy-bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:12px}
+.energy-bar-head b{color:var(--gold);font-weight:500}
+.ebar{display:flex;height:34px;border:1px solid rgba(238,240,228,.09);overflow:hidden;background:#0d0f0c}
+.ebar__loss{width:59.3%;background:repeating-linear-gradient(135deg,rgba(255,122,51,.16) 0 6px,rgba(255,122,51,.05) 6px 12px);border-right:1px solid rgba(255,122,51,.5);transition:width .5s var(--ease)}
+.ebar__out{flex:1;background:linear-gradient(90deg,rgba(231,180,90,.32),rgba(231,180,90,.1));transition:width .5s var(--ease)}
+.ebar-legend{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.5}
+.ebar-legend .l{display:flex;align-items:center;gap:7px}
+.ebar-legend .sw{width:9px;height:9px;flex:none}
+.sw--loss{background:repeating-linear-gradient(135deg,rgba(255,122,51,.5) 0 2px,rgba(255,122,51,.1) 2px 4px);border:1px solid rgba(255,122,51,.4)}
+.sw--out{background:var(--amber);opacity:.65}
+.lab-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(26px,4vw,42px)}
+.lab-controls{border:1px solid var(--line);padding:clamp(18px,2.4vw,28px);background:linear-gradient(180deg,rgba(238,240,228,.025),transparent)}
+.ctrl{margin-bottom:26px}
+.ctrl:last-of-type{margin-bottom:0}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.ctrl-head label{font-size:13px;color:var(--ink-2)}
+.ctrl-head output{font-family:var(--mono);font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.preset{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line-2);padding:6px 10px;border-radius:2px;transition:all .25s}
+.preset:hover{color:var(--gold);border-color:rgba(231,180,90,.5)}
+.preset.on{color:#141109;background:var(--amber);border-color:var(--amber)}
+.lab-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+.ro{background:var(--bg);padding:18px 18px 16px;min-width:0}
+.ro .k{font-size:10.5px;letter-spacing:.08em;color:var(--muted);line-height:1.4}
+.ro .v{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:600;color:var(--ink);line-height:1.15;margin-top:8px;font-variant-numeric:tabular-nums;transition:color .3s}
+.ro .v small{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);margin-left:3px;letter-spacing:0}
+.ro--accent .v{color:var(--gold)}
+.ro--green .v{color:var(--green)}
+.lab-insight{margin-top:18px;padding:14px 16px;border-left:2px solid rgba(231,180,90,.55);background:rgba(231,180,90,.045);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.lab-insight b{color:var(--gold);font-weight:500}
+
+/* 动态背景层 */
+.section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:radial-gradient(900px 420px at 78% 0%,rgba(255,122,51,.05),transparent 70%)}
+.section--green::before{background:radial-gradient(900px 460px at 20% 0%,rgba(111,217,157,.055),transparent 70%)}
+
+/* ---------- 03 绿色的比例 ---------- */
+.chart-panel{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(238,240,228,.025),rgba(238,240,228,.005));padding:clamp(16px,2.4vw,30px)}
+.chart-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px}
+.legend button{display:inline-flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid transparent;border-radius:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);transition:opacity .3s,border-color .3s,color .3s}
+.legend button .sw{width:10px;height:10px;flex:none;border-radius:1px}
+.legend button:hover{color:var(--ink);border-color:var(--line-2)}
+.legend button.on{color:var(--ink);border-color:var(--line)}
+.legend button.dim{opacity:.38}
+.chart-highlight{text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);line-height:1.5}
+.chart-highlight b{display:block;font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);font-weight:600;color:var(--gold);letter-spacing:.01em;line-height:1.2}
+.chart-highlight em{font-style:normal;color:var(--muted-2)}
+.chart-wrap{position:relative;margin-top:4px}
+.chart-wrap svg{width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.chart-tip{position:absolute;top:4px;z-index:4;min-width:168px;padding:11px 13px;background:#0c0e0b;border:1px solid var(--line);pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.chart-tip[hidden]{display:none}
+.chart-tip .y{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:7px}
+.chart-tip .r{display:flex;justify-content:space-between;gap:18px;font-size:11px;color:var(--muted);line-height:1.9}
+.chart-tip .r b{font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chart-tip .r i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:1px;font-style:normal}
+.chart-note{margin-top:14px;font-size:10.5px;line-height:1.7;color:var(--muted-2);font-family:var(--mono);letter-spacing:.02em}
+#mixChart text{font-family:var(--mono);fill:var(--muted-2)}
+#mixChart .lbl-year{font-size:11px;letter-spacing:.06em}
+#mixChart .ax-y{font-size:9.5px;letter-spacing:.04em}
+#mixChart .anno{font-family:var(--sans);font-size:10.5px;fill:var(--muted);letter-spacing:.02em}
+#mixChart .band{cursor:pointer}
+#mixChart .band.dim{opacity:.16}
+.milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--line)}
+.milestones li{position:relative;padding:22px 20px 0 0;border-right:1px solid var(--line-2)}
+.milestones li:last-child{border-right:0}
+.milestones li::before{content:"";position:absolute;top:-3px;left:0;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.milestones .yr{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.milestones p{margin-top:8px;font-size:12.5px;line-height:1.8;color:var(--muted);max-width:24ch}
+
+/* ---------- 04 一度电的账本 ---------- */
+.life-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,56px);align-items:start}
+.life-bars{border:1px solid var(--line);background:linear-gradient(180deg,rgba(238,240,228,.02),transparent);padding:clamp(18px,2.4vw,28px)}
+.life-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.life-head b{color:var(--gold);font-weight:500}
+.life-row{display:grid;grid-template-columns:74px minmax(0,1fr) 64px;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.life-name{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-2)}
+.life-name i{width:7px;height:7px;flex:none;border-radius:1px}
+.life-track{position:relative;height:13px;background:rgba(238,240,228,.05);overflow:hidden}
+.life-fill{height:100%;width:0;min-width:3px;background:var(--c,#b5713f);transition:width 1.5s var(--ease)}
+.life-bars.in .life-fill{width:var(--w)}
+.life-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12))}
+.life-val{font-family:var(--mono);font-size:12px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.life-scale{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted-2)}
+.life-bars .note{margin-top:16px}
+.life-calc{border:1px solid var(--line);background:linear-gradient(180deg,rgba(231,180,90,.04),transparent 60%);padding:clamp(18px,2.4vw,28px)}
+.calc-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:10px}
+.calc-head label{font-size:13px;color:var(--ink-2)}
+.calc-head output{font-family:var(--mono);font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums}
+.life-table{margin-top:22px;border-top:1px solid var(--line)}
+.life-tr{display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:8px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:12px;color:var(--muted)}
+.life-tr.head{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted-2);padding:9px 0}
+.life-tr b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.life-tr i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.life-tr.hot b{color:var(--ember)}
+.life-tr.cool b{color:var(--green)}
+.calc-insight{margin-top:18px;font-size:12.5px;line-height:1.85;color:var(--ink-2);min-height:3.7em}
+.calc-insight b{color:var(--gold);font-weight:500}
+.calc-insight .green{color:var(--green)}
+
+/* ---------- 05 我的碳账户 ---------- */
+.carbon-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(24px,4vw,56px);align-items:start}
+.carbon-controls{border:1px solid var(--line);padding:clamp(18px,2.4vw,28px);background:linear-gradient(180deg,rgba(238,240,228,.022),transparent)}
+.actions{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line-2);margin-top:20px}
+.action{position:relative;display:grid;grid-template-columns:19px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 16px;background:var(--bg);cursor:pointer;transition:background .25s}
+.action:hover{background:#0e110d}
+.action input{position:absolute;opacity:0;width:1px;height:1px}
+.action__ui{position:relative;width:18px;height:18px;border:1px solid rgba(238,240,228,.26);border-radius:1px;margin-top:1px;transition:background .25s,border-color .25s}
+.action__ui::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border-right:2px solid #141109;border-bottom:2px solid #141109;transform:rotate(42deg) scale(0);transition:transform .18s}
+.action input:checked + .action__ui{background:var(--amber);border-color:var(--amber)}
+.action input:checked + .action__ui::after{transform:rotate(42deg) scale(1)}
+.action input:focus-visible + .action__ui{outline:2px solid var(--amber);outline-offset:3px}
+.action__txt b{display:block;font-size:13.5px;font-weight:500;color:var(--ink-2);letter-spacing:.02em}
+.action__txt em{display:block;margin-top:4px;font-style:normal;font-size:11px;line-height:1.65;color:var(--muted)}
+.action__val{font-family:var(--mono);font-size:12px;color:var(--green);padding-top:1px;white-space:nowrap}
+.action input:not(:checked) ~ .action__val{color:var(--muted-2)}
+.carbon-result{position:relative;border:1px solid var(--line);padding:clamp(20px,2.6vw,32px);background:linear-gradient(160deg,rgba(111,217,157,.05),rgba(238,240,228,.012) 46%,transparent);overflow:hidden}
+.carbon-result::before{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(111,217,157,.13),transparent 66%);pointer-events:none}
+.carbon-big .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted)}
+.carbon-big .v{margin-top:10px;font-family:var(--serif);font-weight:600;font-size:clamp(56px,7vw,88px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.carbon-big .v small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-left:8px;letter-spacing:.04em}
+.carbon-big .sub{margin-top:8px;font-size:12px;color:var(--muted)}
+.carbon-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);margin-top:24px}
+.carbon-metrics > div{background:rgba(10,12,9,.72);padding:13px 15px}
+.carbon-metrics span{display:block;font-size:10.5px;color:var(--muted)}
+.carbon-metrics b{display:block;margin-top:3px;font-family:var(--serif);font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.tree-row{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-end;margin-top:22px;color:var(--green)}
+.tree{width:24px;height:auto;opacity:.15;transform:translateY(4px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.tree.on{opacity:.92;transform:none}
+.tree-note{margin-top:8px;font-size:9.5px;letter-spacing:.04em;color:var(--muted-2);font-family:var(--mono)}
+
+/* ---------- 06 当一天能源局长 ---------- */
+.game{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(24px,4vw,56px);align-items:start}
+.game-panel{border:1px solid var(--line);padding:clamp(18px,2.4vw,30px);background:linear-gradient(180deg,rgba(238,240,228,.022),transparent)}
+.game-bar{display:flex;height:28px;border:1px solid rgba(238,240,228,.1);overflow:hidden;margin:14px 0 10px;background:#0d0f0c}
+.game-bar span{height:100%;min-width:0;transition:width .45s var(--ease)}
+.game-legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin-bottom:22px;font-size:10.5px;color:var(--muted)}
+.game-legend .lg{display:flex;align-items:center;gap:7px}
+.game-legend .lg i{width:8px;height:8px;border-radius:1px;flex:none}
+.game-legend .lg b{font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.game-sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
+.gs-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.gs-head label{font-size:12.5px;color:var(--ink-2)}
+.gs-head b{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums}
+.gs-head em{font-style:normal;font-size:9px;color:var(--muted-2);font-family:var(--mono);margin-left:3px}
+.game-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.game-side{display:flex;flex-direction:column;gap:0}
+.verdict{border:1px solid var(--line);padding:18px 20px;transition:border-color .4s,background .4s;min-height:158px}
+.verdict .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--muted)}
+.verdict h3{font-family:var(--serif);font-size:clamp(20px,2.3vw,26px);font-weight:600;letter-spacing:.03em;margin-top:10px;line-height:1.3}
+.verdict p{margin-top:9px;font-size:12px;line-height:1.85;color:var(--muted)}
+.verdict.pass{border-color:rgba(111,217,157,.45);background:linear-gradient(180deg,rgba(111,217,157,.07),transparent)}
+.verdict.pass h3{color:var(--green-2)}
+.verdict.fail{border-color:rgba(255,122,51,.35);background:linear-gradient(180deg,rgba(255,122,51,.045),transparent)}
+.verdict.fail h3{color:var(--gold)}
+.gauges{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-top:0}
+.gauge{background:rgba(10,12,9,.82);padding:14px 18px}
+.gauge-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.gauge-head span{font-size:10.5px;color:var(--muted)}
+.gauge-head b{font-family:var(--mono);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.gauge-head em{font-style:normal;font-size:9px;color:var(--muted-2);margin-left:4px;font-family:var(--mono)}
+.gauge-track{position:relative;height:4px;margin-top:10px;background:rgba(238,240,228,.07)}
+.gauge-fill{height:100%;width:0;background:var(--green);transition:width .5s var(--ease),background .4s}
+.gauge.bad .gauge-fill{background:var(--ember)}
+.gauge-target{position:absolute;top:-3px;width:1px;height:10px;background:rgba(243,217,164,.7)}
+.storage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line-2);border-top:0;padding:14px 18px;background:rgba(10,12,9,.82);cursor:pointer}
+.storage input{position:absolute;opacity:0;width:1px;height:1px}
+.storage__ui{position:relative;width:34px;height:18px;border-radius:9px;background:rgba(238,240,228,.12);margin-top:2px;transition:background .25s}
+.storage__ui::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--muted);transition:transform .25s,background .25s}
+.storage input:checked + .storage__ui{background:rgba(111,217,157,.4)}
+.storage input:checked + .storage__ui::after{transform:translateX(16px);background:var(--green)}
+.storage input:focus-visible + .storage__ui{outline:2px solid var(--amber);outline-offset:3px}
+.storage__txt b{display:block;font-size:12px;font-weight:500;color:var(--ink-2)}
+.storage__txt em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px}
+.game-note{margin-top:18px}
+
+/* ---------- 07 知识闯关 ---------- */
+.quiz-shell{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:clamp(20px,3.5vw,42px);align-items:start}
+.quiz-main{border:1px solid var(--line);padding:clamp(20px,3vw,38px);background:linear-gradient(180deg,rgba(238,240,228,.025),transparent);min-height:480px}
+.quiz-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+.quiz-top b{color:var(--gold);font-weight:500}
+.quiz-progress{height:2px;background:rgba(238,240,228,.09);margin:14px 0 26px;overflow:hidden}
+.quiz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .45s var(--ease)}
+.q-text{font-family:var(--serif);font-weight:600;font-size:clamp(21px,2.5vw,30px);line-height:1.55;letter-spacing:.02em;min-height:2.9em}
+.quiz-options{display:grid;gap:8px;margin-top:22px}
+.opt{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:14px 16px;border:1px solid var(--line-2);background:rgba(238,240,228,.012);font-size:13.5px;line-height:1.6;color:var(--ink-2);transition:border-color .25s,background .25s,color .25s}
+.opt .k{font-family:var(--mono);font-size:11px;color:var(--muted-2);padding-top:2px}
+.opt:hover:not([disabled]){border-color:rgba(231,180,90,.45);background:rgba(231,180,90,.04)}
+.opt.correct{border-color:rgba(111,217,157,.55);background:rgba(111,217,157,.07);color:var(--green-2)}
+.opt.wrong{border-color:rgba(255,122,51,.5);background:rgba(255,122,51,.06);color:var(--gold)}
+.opt[disabled]{cursor:default}
+.quiz-feedback{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.quiz-feedback[hidden]{display:none}
+.fb-title{font-size:13px;color:var(--gold);letter-spacing:.04em}
+.fb-title.ok{color:var(--green)}
+.fb-text{margin-top:6px;font-size:12.5px;line-height:1.85;color:var(--muted);max-width:56ch}
+.quiz-feedback .btn{margin-top:16px;min-height:42px;font-size:12.5px;padding:0 20px}
+.quiz-result[hidden]{display:none}
+.qr-score{font-family:var(--serif);font-size:clamp(64px,9vw,104px);color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.qr-score small{font-family:var(--mono);font-size:16px;color:var(--muted);margin-left:8px}
+.qr-title{font-family:var(--serif);font-size:clamp(24px,3vw,34px);margin-top:14px;color:var(--ink)}
+.qr-text{margin-top:10px;font-size:13px;line-height:1.9;color:var(--muted);max-width:52ch}
+.qr-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.quiz-side-card{border:1px solid var(--line);padding:clamp(18px,2.4vw,26px);background:linear-gradient(180deg,rgba(238,240,228,.02),transparent)}
+.quiz-side-card h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:400}
+.quiz-side-card p{margin-top:10px;font-size:12px;line-height:1.85;color:var(--muted)}
+.badge-list{margin-top:18px;display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+.badge-list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:var(--bg);padding:12px 14px}
+.badge-list .dot{width:6px;height:6px;border-radius:50%;margin-top:6px;background:var(--muted-2)}
+.badge-list li:nth-child(1) .dot{background:var(--green)}
+.badge-list li:nth-child(2) .dot{background:var(--amber)}
+.badge-list li:nth-child(3) .dot{background:var(--ember)}
+.badge-list b{display:block;font-size:12px;font-weight:500;color:var(--ink-2)}
+.badge-list em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.6}
+
+/* ---------- 08 创作档案 ---------- */
+.archive-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start}
+.timeline{border-top:1px solid var(--line)}
+.timeline .ver{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line-2)}
+.timeline .ver::before{content:"";position:absolute;left:0;top:-3px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.timeline .v{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.1em}
+.timeline .v small{display:block;font-size:9.5px;color:var(--muted-2);letter-spacing:.1em;margin-top:4px}
+.timeline .ver p{font-size:13px;line-height:1.9;color:var(--ink-2);max-width:46ch}
+.timeline .ver p b{font-weight:500;color:var(--ink)}
+.archive-blocks{display:grid;gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+.ablock{background:var(--bg);padding:18px 20px}
+.ablock h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:400}
+.ablock ul{margin-top:10px;display:grid;gap:7px}
+.ablock li{position:relative;padding-left:14px;font-size:12px;line-height:1.75;color:var(--muted)}
+.ablock li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:1px;background:var(--amber)}
+.ablock--human li::before{background:var(--green)}
+.archive-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.archive-note{margin-top:16px}
+
+/* ---------- 页脚 ---------- */
+.footer{border-top:1px solid var(--line);padding:clamp(44px,6vw,72px) 0 26px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35))}
+.footer-grid{display:grid;grid-template-columns:1.4fr .95fr .85fr;gap:clamp(24px,4vw,56px)}
+.footer h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--muted-2);font-weight:400;margin:0 0 12px}
+.footer p,.footer li{font-size:11.5px;line-height:1.9;color:var(--muted)}
+.footer ul{display:grid;gap:5px}
+.footer .wordmark{font-size:17px}
+.footer .foot-lead{margin-top:14px;max-width:42ch}
+.footer .foot-tag{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(231,180,90,.3);padding:5px 9px}
+.footer-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:42px;padding-top:18px;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted-2)}
+
+/* ---------- 弹窗 ---------- */
+.modal{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,6,4,.8)}
+.modal[hidden]{display:none}
+.modal__panel{width:min(920px,100%);max-height:86vh;display:flex;flex-direction:column;background:#0c0e0b;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.65)}
+.modal__head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 22px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+.modal__head b{color:var(--gold);font-weight:500}
+.modal__close{font-family:var(--sans);font-size:12px;color:var(--muted);border:1px solid var(--line-2);padding:6px 12px;border-radius:2px;letter-spacing:.04em}
+.modal__close:hover{color:var(--ink);border-color:var(--line)}
+.modal__body{overflow:auto;padding:clamp(18px,2.5vw,30px)}
+.log-entry{border-bottom:1px solid var(--line-2);padding-bottom:18px;margin-bottom:18px}
+.log-entry:last-child{border:0;margin:0;padding:0}
+.log-entry .no{font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:.14em}
+.log-entry dl{margin:8px 0 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 14px}
+.log-entry dt{font-family:var(--mono);font-size:10px;color:var(--muted-2);letter-spacing:.06em;padding-top:2px}
+.log-entry dd{margin:0;font-size:12px;line-height:1.8;color:var(--ink-2)}
+.modal__sub{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.modal__sub h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:400}
+.modal__sub ul{margin-top:10px;display:grid;gap:6px}
+.modal__sub li{font-size:11.5px;line-height:1.8;color:var(--muted)}
+.modal__sub li b{color:var(--ink-2);font-weight:500}
+
+/* ---------- AI 助手 ---------- */
+.chat{position:fixed;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.chat-fab{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:#121610;border:1px solid rgba(231,180,90,.42);color:var(--gold);font-size:12.5px;letter-spacing:.06em;box-shadow:0 12px 40px rgba(0,0,0,.45);transition:background .3s,transform .3s}
+.chat-fab:hover{background:#191e15;transform:translateY(-1px)}
+.chat-fab__dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(111,217,157,.8)}
+.chat-panel{width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 110px));display:flex;flex-direction:column;background:#0c0f0b;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.chat-panel[hidden]{display:none}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+.chat-head b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink)}
+.chat-head span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);margin-top:2px}
+.chat-close{font-size:18px;color:var(--muted);line-height:1;width:28px;height:28px;border:1px solid var(--line-2)}
+.chat-close:hover{color:var(--ink);border-color:var(--line)}
+.chat-log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;font-size:12px;line-height:1.75;border:1px solid var(--line-2)}
+.msg--bot{align-self:flex-start;background:rgba(238,240,228,.03);color:var(--ink-2)}
+.msg--user{align-self:flex-end;background:rgba(231,180,90,.1);border-color:rgba(231,180,90,.25);color:var(--gold)}
+.msg--typing{display:flex;gap:4px;align-items:center;padding:13px}
+.msg--typing span{width:4px;height:4px;border-radius:50%;background:var(--muted);animation:typing 1.2s infinite}
+.msg--typing span:nth-child(2){animation-delay:.15s}
+.msg--typing span:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+.chat-suggest{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chat-suggest button{font-size:10.5px;color:var(--muted);border:1px solid var(--line-2);padding:5px 8px;border-radius:2px;transition:color .25s,border-color .25s}
+.chat-suggest button:hover{color:var(--gold);border-color:rgba(231,180,90,.4)}
+.chat-form{display:flex;border-top:1px solid var(--line-2);padding:10px 12px;gap:8px}
+.chat-form input{flex:1;min-width:0;background:transparent;border:1px solid var(--line-2);padding:9px 11px;font-size:12px;color:var(--ink);outline:none}
+.chat-form input:focus{border-color:var(--amber)}
+.chat-form button{font-size:11.5px;color:#141109;background:var(--amber);padding:0 14px;border-radius:2px}
+.chat-foot{font-size:9px;color:var(--muted-2);padding:0 16px 12px;letter-spacing:.03em}
+
+/* ---------- 演示模式 ---------- */
+.demo-bar{position:fixed;left:50%;bottom:clamp(16px,3vh,34px);transform:translateX(-50%);z-index:160;width:min(620px,calc(100vw - 32px));background:rgba(10,12,9,.94);border:1px solid rgba(231,180,90,.42);box-shadow:0 24px 70px rgba(0,0,0,.6);padding:12px 16px;display:flex;align-items:center;gap:14px}
+.demo-bar[hidden]{display:none}
+.demo-bar__tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--amber);white-space:nowrap}
+.demo-bar__text{flex:1;font-size:12px;color:var(--ink-2);line-height:1.6;margin:0}
+.demo-bar__stop{font-size:11px;color:var(--muted);border:1px solid var(--line-2);padding:6px 10px;white-space:nowrap;transition:color .25s,border-color .25s}
+.demo-bar__stop:hover{color:var(--ink);border-color:var(--line)}
+body.demo-on .chat{display:none}
+
+/* ---------- 序章 向风车冲锋 ---------- */
+.section--prologue{overflow:hidden}
+.section--prologue::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(760px 460px at 82% 34%,rgba(111,217,157,.09),transparent 66%),
+             radial-gradient(600px 380px at 8% 86%,rgba(255,122,51,.055),transparent 66%)}
+.prologue-head{max-width:860px}
+.prologue-head .sec-title{margin-top:12px}
+.prologue-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:clamp(26px,4vw,44px)}
+.prologue-copy p{max-width:44ch;font-size:15.5px;line-height:2.05;color:var(--ink-2);margin-bottom:1.1em}
+.prologue-copy p:first-child{color:var(--ink);font-size:17px}
+.author-card{display:flex;gap:15px;align-items:center;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.author-mark{width:50px;height:50px;flex:none;border-radius:50%;border:1px solid rgba(231,180,90,.5);display:grid;place-items:center;font-family:var(--serif);font-size:23px;color:var(--gold);background:radial-gradient(circle,rgba(231,180,90,.13),transparent 70%)}
+.author-card b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);letter-spacing:.05em}
+.author-card span{display:block;font-size:10.5px;line-height:1.7;color:var(--muted);margin-top:2px;letter-spacing:.03em}
+.wind-lab{border:1px solid var(--line);background:linear-gradient(180deg,rgba(238,240,228,.02),rgba(238,240,228,.004));overflow:hidden}
+.wind-stage{position:relative;height:clamp(330px,32vw,450px);overflow:hidden;background:linear-gradient(180deg,#0b100c 0%,#0a0d09 56%,#0c110c 100%)}
+.wind-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(111,217,157,.055))}
+#windField{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wind-horizon{position:absolute;left:0;right:0;bottom:27%;height:1px;background:linear-gradient(90deg,transparent,rgba(231,180,90,.28),transparent)}
+.turbine-svg{position:absolute;right:7%;bottom:-2px;width:min(45%,250px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.tower{fill:url(#towerGrad)}
+.nacelle{fill:rgba(238,240,228,.38)}
+.blades{transform-origin:150px 168px;transform-box:view-box;animation:rotor 9s linear infinite}
+.blade{fill:rgba(238,240,228,.15);stroke:rgba(238,240,228,.34);stroke-width:1}
+.blade--hot{fill:rgba(111,217,157,.16);stroke:rgba(111,217,157,.5)}
+@keyframes rotor{to{transform:rotate(360deg)}}
+.lance-svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.lance-line{fill:none;stroke:url(#lanceGrad);stroke-width:1.2;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 7px rgba(231,180,90,.28))}
+.lance-tip{fill:#f0d39a;filter:drop-shadow(0 0 10px rgba(231,180,90,.55))}
+.lance-origin{fill:#e7b45a;opacity:.8}
+.lance-label{position:absolute;left:18px;bottom:18px;z-index:3;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:rgba(231,180,90,.6);pointer-events:none}
+.wind-label{position:absolute;left:18px;top:16px;display:flex;align-items:baseline;gap:5px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted)}
+.wind-label b{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1;color:var(--gold);letter-spacing:0;font-variant-numeric:tabular-nums}
+.wind-controls{padding:clamp(16px,2.2vw,24px)}
+.wind-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:3px}
+.wind-head label{font-size:12px;color:var(--ink-2)}
+.wind-head output{font-family:var(--mono);font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums}
+.wind-scale{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--muted-2);margin-top:2px}
+.wind-readout{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);margin-top:16px}
+.wind-readout > div{background:rgba(10,12,9,.72);padding:11px 13px}
+.wind-readout span{display:block;font-size:9.5px;color:var(--muted)}
+.wind-readout b{display:block;margin-top:3px;font-family:var(--serif);font-size:clamp(18px,1.9vw,23px);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.wind-readout b small{font-family:var(--sans);font-size:10px;font-weight:400;color:var(--muted);margin-left:2px}
+.wind-lab .note{padding:0 clamp(16px,2.2vw,24px) clamp(16px,2.2vw,24px);font-size:10.5px}
+.wind-storm .blades{animation-play-state:paused}
+.wind-storm .wind-label b{color:var(--ember)}
+.wind-storm .turbine-svg{opacity:.75}
+
+/* ---------- 尾声 写给 2060 年的我 ---------- */
+.section--epilogue::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 420px at 16% 10%,rgba(111,217,157,.06),transparent 66%),
+             radial-gradient(620px 420px at 88% 88%,rgba(231,180,90,.06),transparent 66%)}
+.epilogue-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(28px,5vw,64px);align-items:start}
+.epilogue-grid > *{min-width:0}
+.pledge-panel,.contract-wrap{min-width:0}
+.contract-card{width:100%}
+.pledge-panel{border:1px solid var(--line);padding:clamp(20px,2.6vw,32px);background:linear-gradient(180deg,rgba(238,240,228,.025),transparent)}
+.pledge-quote{font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);font-weight:600;line-height:1.55;color:var(--gold);margin-bottom:22px;letter-spacing:.02em}
+.pledge-field{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.pledge-field label{font-size:11px;color:var(--muted);white-space:nowrap;letter-spacing:.06em}
+.pledge-field input{flex:1;min-width:0;background:transparent;border:0;outline:none;font-family:var(--serif);font-size:21px;color:var(--ink);padding:2px;border-bottom:1px dashed rgba(231,180,90,.32)}
+.pledge-field input:focus{border-bottom-color:var(--amber)}
+.pledge-field input::placeholder{color:var(--muted-2)}
+.pledge-hint{margin-top:18px;font-size:11px;color:var(--muted);letter-spacing:.03em}
+.pledge-hint b{color:var(--gold);font-weight:500}
+.pledge-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pledge-chips button{font-size:11.5px;line-height:1.4;color:var(--muted);border:1px solid var(--line-2);padding:8px 11px;border-radius:2px;text-align:left;transition:color .25s,border-color .25s,background .25s}
+.pledge-chips button:hover{color:var(--ink);border-color:rgba(231,180,90,.4)}
+.pledge-chips button.on{color:#141109;background:var(--amber);border-color:var(--amber)}
+.pledge-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pledge-actions .btn{min-height:44px;font-size:13px;padding:0 20px}
+.contract-card{position:relative;border:1px solid rgba(231,180,90,.36);padding:clamp(22px,3vw,38px);min-height:430px;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(231,180,90,.06),rgba(238,240,228,.012) 42%,rgba(111,217,157,.045))}
+.contract-card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(231,180,90,.12);pointer-events:none}
+.contract-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.contract-head span{color:var(--gold)}
+.contract-head em{font-style:normal;font-size:8px;letter-spacing:.12em;color:var(--muted-2)}
+.contract-name{margin-top:26px;font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.contract-name b{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);font-weight:600;color:var(--ink);margin-left:8px;letter-spacing:.03em}
+.contract-lead{margin-top:18px;font-size:11.5px;color:var(--muted)}
+#contractList{margin-top:12px;display:grid;gap:9px;counter-reset:pc}
+#contractList li{position:relative;padding-left:26px;font-family:var(--serif);font-size:clamp(15px,1.7vw,19px);line-height:1.6;color:var(--ink-2);font-weight:600}
+#contractList li::before{counter-increment:pc;content:"0" counter(pc);position:absolute;left:0;top:.5em;font-family:var(--mono);font-size:8.5px;color:var(--amber);font-weight:400}
+.contract-foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:flex-end;gap:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted)}
+.contract-stamp{width:72px;height:72px;flex:none;border:1px solid rgba(231,180,90,.55);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:10.5px;line-height:1.35;color:var(--gold);transform:rotate(-8deg);opacity:.9}
+.contract-stamp span{display:block;font-family:var(--mono);font-size:6.5px;letter-spacing:.08em;color:var(--muted)}
+.contract-card.signed{animation:stampIn .7s var(--ease)}
+@keyframes stampIn{0%{transform:scale(.985);opacity:.4}100%{transform:none;opacity:1}}
+
+/* ---------- 现场 四张照片 ---------- */
+.section--field::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 380px at 78% 0%,rgba(231,180,90,.045),transparent 68%)}
+.field-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.field-card{margin:0;border:1px solid var(--line-2);background:rgba(238,240,228,.015);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.field-media{position:relative;aspect-ratio:3/2;overflow:hidden;background:#0d0f0c}
+.field-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.78) contrast(1.05) brightness(.84);transform:scale(1.01);transition:filter .7s var(--ease),transform .9s var(--ease)}
+.field-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.02),rgba(10,12,9,.38));pointer-events:none}
+.field-card:hover .field-photo{filter:saturate(.98) contrast(1.02) brightness(.96);transform:scale(1.045)}
+.field-tag{position:absolute;left:11px;top:10px;z-index:2;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--gold);background:rgba(10,12,9,.72);border:1px solid rgba(231,180,90,.32);padding:4px 7px}
+.field-card figcaption{display:flex;flex-direction:column;gap:7px;padding:14px 14px 15px;flex:1}
+.field-card h3{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.03em;line-height:1.4;color:var(--ink)}
+.field-card p{font-size:11px;line-height:1.75;color:var(--muted)}
+.field-link{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--amber);border-bottom:1px solid rgba(231,180,90,.28);align-self:flex-start;padding-bottom:1px;margin-top:1px}
+.field-link:hover{color:var(--gold);border-color:var(--gold)}
+.field-credit{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:7.5px;line-height:1.6;color:var(--muted-2);letter-spacing:.02em}
+.field-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:18px;flex-wrap:wrap}
+.field-credit-btn{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--gold);border-bottom:1px solid rgba(231,180,90,.3);padding:0 0 2px;white-space:nowrap}
+.field-credit-btn:hover{color:var(--ink)}
+.section--epilogue{position:relative;overflow:hidden}
+.section--epilogue > .wrap{position:relative;z-index:1}
+.epi-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 42%;opacity:.15;filter:saturate(.62) brightness(.78);pointer-events:none}
+.epi-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(10,12,9,.35) 32%,rgba(10,12,9,.35) 72%,var(--bg) 100%)}
+@media (prefers-reduced-motion:reduce){
+  .field-photo,.field-card:hover .field-photo{transition:none;transform:none}
+}
+
+/* ---------- 环形影像 滚动视差 ---------- */
+.section--orbit{height:190vh;padding:0;overflow:visible;position:relative}
+.section--orbit::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(760px 460px at 50% 38%,rgba(231,180,90,.08),transparent 66%),
+             radial-gradient(600px 420px at 86% 82%,rgba(111,217,157,.055),transparent 68%)}
+.orbit-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(44px,6vh,62px) 0 22px;overflow:hidden;isolation:isolate}
+.orbit-head{position:relative;z-index:1;text-align:center;max-width:820px}
+.orbit-head .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--amber)}
+.orbit-head .sec-title{margin-top:10px;font-size:clamp(32px,4vw,54px)}
+.orbit-head .sec-lead{margin:10px auto 0;max-width:52ch;font-size:13.5px;line-height:1.85}
+.orbit-stage{position:relative;z-index:1;flex:1;min-height:0;margin-top:2px;padding-bottom:58px;perspective:1450px;perspective-origin:50% 48%;display:grid;place-items:center;overflow:hidden}
+.orbit-ring{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateZ(-3deg) rotateY(var(--rot,0deg));--r:clamp(200px,28vw,430px)}
+.orbit-halo{position:absolute;left:50%;top:50%;width:min(74vw,940px);height:min(34vh,300px);transform:translate(-50%,-44%) rotateX(68deg);border:1px dashed rgba(231,180,90,.16);border-radius:50%;pointer-events:none}
+.orbit-card{position:absolute;left:0;top:0;width:clamp(150px,18vw,280px);aspect-ratio:4/3;transform:translate(-50%,-50%) rotateY(var(--a)) translateZ(var(--r));background:#0d0f0c;border:1px solid rgba(238,240,228,.14);overflow:hidden;backface-visibility:hidden;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.orbit-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.8) brightness(.8)}
+.orbit-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.02) 35%,rgba(10,12,9,.78));pointer-events:none}
+.orbit-card figcaption{position:absolute;left:12px;right:12px;bottom:10px;z-index:2}
+.orbit-card figcaption span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--gold)}
+.orbit-card figcaption b{display:block;margin-top:3px;font-family:var(--serif);font-size:12.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+.orbit-card--text{background:linear-gradient(155deg,rgba(231,180,90,.13),rgba(10,12,9,.94));border-color:rgba(231,180,90,.42)}
+.orbit-card--text .orbit-quote{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:clamp(17px,1.7vw,25px);font-weight:600;line-height:1.55;letter-spacing:.04em;color:var(--gold)}
+.orbit-caption{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;min-width:250px;padding:9px 14px;background:rgba(10,12,9,.82);border:1px solid var(--line-2)}
+.orbit-caption > span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold)}
+.orbit-caption b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.orbit-caption p{margin:2px 0 0;font-size:10px;color:var(--muted)}
+.orbit-ui{position:absolute;left:0;right:0;bottom:10px;z-index:4;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding-top:0}
+.orbit-dots{display:flex;gap:7px;align-items:center}
+.orbit-dots button{width:22px;height:3px;background:rgba(238,240,228,.16);border-radius:2px;transition:background .3s,width .3s}
+.orbit-dots button:hover{background:rgba(231,180,90,.5)}
+.orbit-dots button.active{width:34px;background:var(--amber)}
+.orbit-progress{width:min(260px,34vw);height:1px;background:rgba(238,240,228,.12);position:relative;overflow:hidden}
+.orbit-progress i{display:block;height:100%;width:0;background:var(--amber)}
+.orbit-ui .note{display:none}
+
+
+/* 环形影像背景：三层视差 */
+.orbit-bg{position:absolute;inset:-8% -6% 0;z-index:0;overflow:hidden;pointer-events:none}
+.orbit-bg-glow{position:absolute;inset:0;
+  background:radial-gradient(ellipse 46% 36% at 50% 48%,rgba(231,180,90,.09),transparent 72%),
+             radial-gradient(ellipse 40% 30% at 18% 72%,rgba(111,217,157,.055),transparent 74%);
+  transform:translate3d(0,calc(var(--p,0) * -26px),0)}
+.orbit-bg-photo{position:absolute;background-size:cover;background-position:center;filter:blur(42px) saturate(.45) brightness(.48);will-change:transform}
+.orbit-bg-photo--a{left:-16%;top:2%;width:56vw;height:80vh;opacity:.19;background-image:var(--img-coal);
+  -webkit-mask-image:radial-gradient(ellipse at 42% 50%,#000 0%,rgba(0,0,0,.7) 40%,transparent 74%);
+  mask-image:radial-gradient(ellipse at 42% 50%,#000 0%,rgba(0,0,0,.7) 40%,transparent 74%);
+  transform:translate3d(0,calc(var(--p,0) * -120px),0) scale(1.12)}
+.orbit-bg-photo--b{right:-14%;bottom:-8%;width:58vw;height:82vh;opacity:.15;background-image:var(--img-sky);
+  -webkit-mask-image:radial-gradient(ellipse at 58% 52%,#000 0%,rgba(0,0,0,.65) 42%,transparent 76%);
+  mask-image:radial-gradient(ellipse at 58% 52%,#000 0%,rgba(0,0,0,.65) 42%,transparent 76%);
+  transform:translate3d(0,calc(var(--p,0) * 160px),0) scale(1.16)}
+.orbit-bg-line{position:absolute;left:50%;top:49%;pointer-events:none;border:1px dashed rgba(231,180,90,.14);border-radius:50%;transform-origin:center}
+.orbit-bg-line--a{width:min(96vw,1520px);aspect-ratio:2.15/1;border-color:rgba(231,180,90,.18);transform:translate(-50%,-50%) rotate(calc(var(--p,0) * 34deg)) scaleY(.38)}
+.orbit-bg-line--b{width:min(68vw,1050px);aspect-ratio:2.1/1;border-color:rgba(111,217,157,.14);transform:translate(-50%,-50%) rotate(calc(var(--p,0) * -24deg)) scaleY(.32)}
+.orbit-bg-word{position:absolute;right:2%;bottom:4%;font-family:var(--serif);font-weight:600;line-height:.78;letter-spacing:.06em;white-space:nowrap;
+  font-size:clamp(110px,16vw,250px);color:transparent;-webkit-text-stroke:1px rgba(231,180,90,.14);
+  transform:translate3d(calc(var(--p,0) * -70px),calc(var(--p,0) * 40px),0)}
+.orbit-bg-word::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(231,180,90,.03));-webkit-text-stroke:0}
+
+/* ---------- 光标粒子拖尾 ---------- */
+#cursorTrail{position:fixed;inset:0;z-index:118;width:100%;height:100%;pointer-events:none}
+@media (pointer:coarse){#cursorTrail{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .section--orbit{height:auto}
+  .orbit-pin{position:relative;height:auto;min-height:0;padding:80px 0 40px}
+  .orbit-stage{height:auto;padding:20px 0 60px;perspective:none;display:block}
+  .orbit-ring{--r:0px;width:auto;height:auto;transform:none!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:static;max-width:900px;margin:0 auto}
+  .orbit-card{position:static;width:auto;transform:none!important;backface-visibility:visible;aspect-ratio:4/3}
+  .orbit-halo,.orbit-caption,.orbit-ui{display:none}
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .rail{display:none}
+  .hero-inner{grid-template-columns:1fr;gap:26px;padding-top:0}
+  .hero-visual{order:-1;max-width:430px;margin:0 auto;width:100%}
+  .hero-title{font-size:clamp(66px,13.5vw,120px)}
+  .scroll-cue{display:none}
+  .hero{padding-top:104px}
+}
+@media (max-width:860px){
+  .sec-head{grid-template-columns:1fr;gap:14px}
+  .sec-num{padding-top:0}
+  .sec-num i{display:none}
+  .split,.lab-panel,.life-grid,.carbon-grid,.game,.quiz-shell,.archive-grid,.prologue-grid,.epilogue-grid{grid-template-columns:minmax(0,1fr)}
+  .wind-stage{height:380px}
+  .prologue-copy p{max-width:none}
+  .prologue-copy{order:2}
+  .wind-lab{order:1}
+  .field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field-card h3{font-size:16px}
+  .orbit-head .sec-lead{max-width:44ch;font-size:13px}
+  .orbit-ring{--r:clamp(150px,29vw,250px)}
+  .orbit-card{width:clamp(116px,21vw,175px)}
+  .orbit-caption{min-width:220px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:14px 16px}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--line-2)}
+  .stat:first-child{padding-left:16px}
+  .hero-source{text-align:left}
+  .lab-flow{grid-template-columns:repeat(2,1fr)}
+  .flow-step:nth-child(2){border-right:0}
+  .flow-step:nth-child(3),.flow-step:nth-child(4){border-top:1px solid var(--line-2)}
+  .flow-step:nth-child(3){border-right:1px solid var(--line-2)}
+  .hero-lead{max-width:44ch}
+  .chart-highlight{text-align:left}
+  .milestones{grid-template-columns:repeat(2,1fr)}
+  .milestones li{padding:20px 18px 0 0}
+  .milestones li:nth-child(2){border-right:0}
+  .milestones li:nth-child(3),.milestones li:nth-child(4){border-top:1px solid var(--line-2);padding-top:20px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid > div:first-child{grid-column:1 / -1}
+}
+@media (max-width:700px){
+  .chart-wrap{overflow-x:auto;overflow-y:hidden;padding-bottom:4px}
+  #mixChart{min-width:720px}
+  .only-mobile{display:inline}
+}
+@media (max-width:560px){
+  :root{--pad:18px}
+  html{scroll-padding-top:8px}
+  .hero{padding-top:82px}
+  .hero-top{padding:16px 0}
+  .wordmark em{display:none}
+  .credit{font-size:9px;letter-spacing:.08em}
+  .hero-inner{gap:12px}
+  .hero-visual{max-width:300px}
+  .vitrine{padding:12px}
+  .specimen{font-size:9px;letter-spacing:.06em}
+  .hero-title{font-size:clamp(52px,15vw,78px);margin-bottom:12px}
+  .hero-sub{letter-spacing:.16em;font-size:15px;margin-top:14px}
+  .hero-lead{margin-top:14px;font-size:13px;line-height:1.95}
+  .hero-actions{gap:10px;margin-top:20px}
+  .hero-copy .eyebrow{margin-bottom:16px;font-size:10px}
+  .btn{padding:0 20px;min-height:46px}
+  .hero-hint{display:none}
+  .facts{grid-template-columns:1fr;gap:1px}
+  .fact{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px}
+  .fact__l{margin-top:0;text-align:right}
+  .morph-readout{grid-template-columns:repeat(3,1fr);gap:8px}
+  .flow-step{padding:16px 14px}
+  .flow-icon{height:44px}
+  .lab-readout{grid-template-columns:1fr 1fr}
+  .ro{padding:14px}
+  .ebar-legend{flex-direction:column;gap:4px}
+  .stat__v{font-size:19px}
+  .stat__l{font-size:10px}
+  .milestones{grid-template-columns:1fr}
+  .milestones li{border-right:0;border-top:1px solid var(--line-2);padding:16px 0 0}
+  .milestones p{max-width:none}
+  .life-row{grid-template-columns:62px minmax(0,1fr) 52px;gap:10px}
+  .life-tr{grid-template-columns:1.1fr 1fr .9fr}
+  .life-tr b{font-size:12px}
+  .life-tr i{font-size:10px}
+  .game-sliders{grid-template-columns:1fr}
+  .game-legend{gap:5px 12px}
+  .carbon-big .v{font-size:64px}
+  .carbon-metrics{grid-template-columns:1fr 1fr}
+  .quiz-main{min-height:0;padding:18px}
+  .q-text{min-height:0;font-size:21px}
+  .quiz-options{margin-top:18px}
+  .prologue-copy p{font-size:14.5px;line-height:1.95}
+  .author-card{gap:12px;margin-top:22px}
+  .wind-stage{height:300px}
+  .turbine-svg{width:48%;right:5%}
+  .wind-readout > div{padding:9px 10px}
+  .wind-readout b{font-size:17px}
+  .contract-card{min-height:390px;padding:20px}
+  .contract-name b{font-size:24px}
+  #contractList li{font-size:15px}
+  .pledge-quote{font-size:21px}
+  .pledge-chips button{font-size:10.5px;padding:7px 9px}
+  .field-grid{grid-template-columns:1fr}
+  .field-card h3{font-size:17px}
+  .field-foot{gap:12px}
+  .section--orbit{height:170vh}
+  .orbit-pin{padding-top:76px}
+  .orbit-ring{--r:clamp(128px,39vw,180px);transform:rotateX(-11deg) rotateZ(-2deg) rotateY(var(--rot,0deg))}
+  .orbit-card{width:clamp(100px,29vw,140px)}
+  .orbit-bg-photo{filter:blur(28px) saturate(.4) brightness(.46)}
+  .orbit-bg-photo--a{left:-32%;width:104vw;height:82vh;opacity:.1}
+  .orbit-bg-photo--b{right:-30%;width:104vw;height:82vh;opacity:.09}
+  .orbit-bg-word{font-size:36vw;right:-2%;bottom:7%;-webkit-text-stroke-color:rgba(231,180,90,.1)}
+  .orbit-bg-line--a{width:150vw;border-color:rgba(231,180,90,.1)}
+  .orbit-bg-line--b{width:110vw}
+  .orbit-head .sec-title{font-size:clamp(30px,9vw,44px)}
+  .orbit-head .sec-lead{font-size:12px;max-width:34ch}
+  .orbit-caption{min-width:200px;padding:8px 11px}
+  .orbit-caption b{font-size:12.5px}
+  .orbit-caption p{font-size:9px}
+  .orbit-dots button{width:17px}
+  .orbit-dots button.active{width:26px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-grid > div:first-child{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ============================================================
+   大工程感：开场、影像间奏、影像档案、页尾永动场景
+   ============================================================ */
+/* 开场 */
+.boot{position:fixed;inset:0;z-index:600;background:#070906;display:flex;align-items:center;justify-content:center;transition:opacity .7s var(--ease),visibility .7s var(--ease)}
+.boot::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(231,180,90,.09),transparent 62%);pointer-events:none}
+.boot.done{opacity:0;visibility:hidden;pointer-events:none}
+.boot__inner{position:relative;width:min(560px,84vw)}
+.boot__top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted-2);border-bottom:1px solid var(--line);padding-bottom:14px}
+.boot__mark{margin-top:26px;font-family:var(--serif);font-size:clamp(38px,6vw,58px);font-weight:600;letter-spacing:.04em;color:var(--ink);line-height:1.1}
+.boot__mark em{display:block;margin-top:10px;font-family:var(--mono);font-style:normal;font-size:9px;letter-spacing:.2em;color:var(--amber);font-weight:400}
+.boot__line{margin-top:38px;height:1px;background:rgba(238,240,228,.12);overflow:hidden}
+.boot__line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));box-shadow:0 0 14px rgba(231,180,90,.55);animation:bootLine 1.55s cubic-bezier(.22,1,.36,1) forwards}
+.boot__meta{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted)}
+.boot__skip{position:absolute;right:24px;bottom:22px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);padding:8px 12px;background:transparent;cursor:pointer}
+.boot__skip:hover{color:var(--gold);border-color:rgba(231,180,90,.4)}
+body.is-booting{overflow:hidden}
+@keyframes bootLine{to{width:100%}}
+
+/* 影像间奏 */
+.photo-band{position:relative;height:clamp(280px,34vw,430px);margin:0;overflow:hidden;background:#0b0d0a;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.photo-band__media{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:saturate(.62) brightness(.52);transform:translate3d(0,calc((var(--bp,.5) - .5) * 58px),0) scale(1.06);will-change:transform}
+.photo-band__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,7,.94),rgba(8,10,7,.32) 62%,rgba(8,10,7,.55)),linear-gradient(180deg,rgba(8,10,7,.3),transparent 40%,rgba(8,10,7,.7))}
+.photo-band--grid .photo-band__media{background-image:var(--img-grid)}
+.photo-band--wind .photo-band__media{background-image:var(--img-wind)}
+.photo-band__copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1200px}
+.photo-band__copy .eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--amber);margin:0 0 14px}
+.photo-band blockquote{margin:0;max-width:18ch;font-family:var(--serif);font-size:clamp(24px,3.4vw,46px);font-weight:600;line-height:1.35;color:var(--ink);letter-spacing:.02em}
+.photo-band__credit{display:block;margin-top:18px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--muted-2)}
+
+/* 影像档案 */
+.section--gallery{padding-top:clamp(70px,9vw,120px)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:38px}
+.gallery-card{position:relative;aspect-ratio:4/3;margin:0;overflow:hidden;border:1px solid var(--line);background:#0d0f0c;cursor:pointer;outline:none}
+.gallery-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.72) contrast(1.03) brightness(.76);transform:scale(1.015);transition:transform .9s var(--ease),filter .8s var(--ease)}
+.gallery-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(8,10,7,.86));pointer-events:none}
+.gallery-card figcaption{position:absolute;left:12px;right:12px;bottom:10px;z-index:2}
+.gallery-card figcaption span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--gold)}
+.gallery-card figcaption b{display:block;margin-top:3px;font-family:var(--serif);font-size:13px;font-weight:600;line-height:1.35;color:var(--ink)}
+.gallery-card:hover .gallery-photo,.gallery-card:focus-visible .gallery-photo{transform:scale(1.07);filter:saturate(1) contrast(1.02) brightness(.92)}
+.gallery-card:focus-visible{border-color:rgba(231,180,90,.65)}
+.gallery-card__zoom{position:absolute;right:10px;top:10px;z-index:3;width:20px;height:20px;border:1px solid rgba(238,240,228,.2);display:grid;place-items:center;color:var(--ink);font-family:var(--mono);font-size:10px;opacity:0;transition:opacity .3s}
+.gallery-card:hover .gallery-card__zoom,.gallery-card:focus-visible .gallery-card__zoom{opacity:.85}
+.gallery-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--muted-2);flex-wrap:wrap}
+.gallery-foot button{font-family:var(--mono);font-size:9px;color:var(--gold);border-bottom:1px solid var(--line);padding:0 0 2px;cursor:pointer}
+
+/* 灯箱 */
+.lightbox{position:fixed;inset:0;z-index:450;background:rgba(5,7,4,.96);display:grid;place-items:center;padding:6vh 4vw}
+.lightbox[hidden]{display:none}
+.lightbox__close{position:absolute;right:24px;top:22px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);padding:8px 12px;background:transparent;cursor:pointer}
+.lightbox__close:hover{color:var(--gold);border-color:rgba(231,180,90,.4)}
+.lightbox__frame{max-width:min(1100px,94vw);width:100%}
+.lightbox__frame img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;border:1px solid var(--line);object-fit:contain}
+.lightbox__cap{max-width:640px;margin:16px auto 0;text-align:center}
+.lightbox__cap b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink)}
+.lightbox__cap p{margin:6px 0 0;font-family:var(--mono);font-size:9px;line-height:1.7;letter-spacing:.04em;color:var(--muted)}
+.lightbox__cap a{color:var(--gold);border-bottom:1px solid var(--line)}
+body.lightbox-open{overflow:hidden}
+
+/* 页尾永动场景 */
+.finale{position:relative;min-height:68vh;overflow:hidden;background:#070906;border-top:1px solid var(--line);display:flex;align-items:flex-end}
+.finale-bg{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(7,9,6,.35),#070906 88%),var(--img-sky);background-size:cover;background-position:center 48%;opacity:.52;filter:saturate(.55) brightness(.58);transform:scale(1.03)}
+.finale::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 25%,transparent,rgba(7,9,6,.55) 76%);pointer-events:none}
+.finale-stars{position:absolute;inset:-20%;z-index:0;background-image:radial-gradient(1px 1px at 12% 22%,rgba(243,217,164,.7),transparent),radial-gradient(1px 1px at 72% 16%,rgba(238,240,228,.55),transparent),radial-gradient(1.5px 1.5px at 34% 32%,rgba(231,180,90,.6),transparent),radial-gradient(1px 1px at 84% 40%,rgba(238,240,228,.45),transparent),radial-gradient(1px 1px at 52% 12%,rgba(243,217,164,.55),transparent);background-size:460px 360px,520px 420px,600px 460px,480px 380px,560px 440px;opacity:.8;animation:starDrift 50s linear infinite}
+.finale-wrap{position:relative;z-index:2;padding:clamp(70px,9vw,120px) 0 96px}
+.finale-copy{max-width:560px}
+.finale-copy .eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--amber)}
+.finale-title{margin:12px 0 0;font-family:var(--serif);font-size:clamp(42px,6vw,82px);font-weight:600;line-height:1.12;color:var(--ink)}
+.finale-title em{font-style:normal;color:var(--amber)}
+.finale-copy p{margin:16px 0 0;max-width:42ch;font-size:13px;line-height:1.95;color:var(--ink-2)}
+.finale-turbines{position:absolute;right:3%;bottom:74px;width:42%;height:58%;pointer-events:none}
+.finale-turbine{position:absolute;bottom:0;width:74px;height:220px;opacity:.62}
+.finale-turbine.t1{right:8%;height:250px;opacity:.72}
+.finale-turbine.t2{right:34%;height:190px;opacity:.55}
+.finale-turbine.t3{right:58%;height:145px;opacity:.38}
+.ft-tower{position:absolute;left:50%;bottom:0;width:1px;height:74%;background:linear-gradient(180deg,rgba(238,240,228,.5),rgba(238,240,228,.08));transform:translateX(-50%)}
+.ft-rotor{position:absolute;left:50%;top:14%;width:1px;height:1px;transform-origin:0 0;animation:finaleSpin 16s linear infinite}
+.t2 .ft-rotor{animation-duration:21s}
+.t3 .ft-rotor{animation-duration:25s}
+.ft-rotor span{position:absolute;left:0;top:0;width:1px;height:max(34px,4.6vw);background:linear-gradient(180deg,rgba(238,240,228,.62),rgba(238,240,228,.12));transform-origin:50% 0}
+.ft-rotor span:nth-child(2){transform:rotate(120deg)}
+.ft-rotor span:nth-child(3){transform:rotate(240deg)}
+.ft-rotor .ft-hub{position:absolute;left:-2px;top:-2px;width:5px;height:5px;background:var(--amber);border-radius:50%;box-shadow:0 0 10px rgba(231,180,90,.45)}
+.finale-ticker{position:absolute;left:0;right:0;bottom:0;z-index:3;overflow:hidden;border-top:1px solid rgba(238,240,228,.12);background:rgba(7,9,6,.6)}
+.finale-ticker__track{display:flex;width:max-content;gap:40px;padding:11px 0;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:rgba(238,240,228,.5);white-space:nowrap;animation:ticker 34s linear infinite}
+.finale-ticker__track span b{color:var(--gold);font-weight:400}
+@keyframes finaleSpin{to{transform:rotate(360deg)}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes starDrift{to{transform:translate3d(-3%,2%,0)}}
+
+/* 大屏收口 */
+@media (max-width:860px){
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo-band{height:clamp(240px,48vw,360px)}
+  .finale-turbines{right:-4%;width:52%;opacity:.7}
+  .finale-turbine.t3{display:none}
+  .finale-wrap{padding-bottom:82px}
+}
+@media (max-width:560px){
+  .boot__inner{width:80vw}
+  .boot__mark{font-size:34px}
+  .photo-band__copy{padding-left:18px;padding-right:18px}
+  .photo-band blockquote{max-width:15ch;font-size:24px}
+  .gallery-grid{gap:7px}
+  .gallery-card figcaption b{font-size:11px}
+  .gallery-card figcaption span{font-size:7px}
+  .finale{min-height:64vh}
+  .finale-title{font-size:44px}
+  .finale-turbines{right:-8%;width:60%;height:46%;bottom:80px;opacity:.55}
+  .finale-turbine.t1{right:4%}
+  .finale-turbine.t2{right:38%}
+  .lightbox{padding:4vh 16px}
+  .lightbox__close{right:14px;top:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .boot__line i,.finale .ft-rotor,.finale-ticker__track,.finale-stars{animation:none!important}
+  .boot__line i{width:100%}
+}
+
+
+/* 文字浮现：只用在少数时刻，四种不同方式 */
+.js .hero-title span{display:inline-block;opacity:0;transform:translateY(30px);filter:blur(10px)}
+body.booted .hero-title span{animation:heroLine 1.1s cubic-bezier(.22,1,.36,1) forwards}
+body.booted .hero-title span:nth-child(2){animation-delay:.12s}
+body.booted .hero-sub{opacity:0;animation:heroFade .9s .5s var(--ease) forwards}
+body.booted .hero-lead{opacity:0;animation:heroFade .9s .62s var(--ease) forwards}
+body.booted .hero-actions{opacity:0;animation:heroFade .9s .74s var(--ease) forwards}
+[data-reveal]{will-change:opacity,transform,filter}
+[data-reveal="rise"]{opacity:0;transform:translateY(20px);filter:blur(5px);transition:opacity .7s var(--ease),transform .85s var(--ease),filter .85s var(--ease)}
+[data-reveal="mask"]{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(8px);transition:opacity .6s var(--ease),clip-path .9s var(--ease),transform .9s var(--ease)}
+[data-reveal="blur"]{opacity:0;filter:blur(10px);transform:translateY(12px);transition:opacity .75s var(--ease),filter .95s var(--ease),transform .9s var(--ease)}
+[data-reveal="track"]{opacity:0;letter-spacing:.34em;transition:opacity .7s var(--ease),letter-spacing .95s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none;filter:none;clip-path:inset(0);letter-spacing:normal}
+@keyframes heroLine{to{opacity:1;transform:none;filter:none}}
+@keyframes heroFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .js .hero-title span,body.booted .hero-sub,body.booted .hero-lead,body.booted .hero-actions{opacity:1;transform:none;filter:none;animation:none}
+  [data-reveal]{opacity:1;clip-path:none;transform:none;filter:none;letter-spacing:normal;transition:none}
+}
+
+
+/* 全屏无边框：隐藏原生滚动条，保留滚轮/键盘滚动 */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+
+</style>
+</head>
+<body>
+<div class="boot" id="boot" role="status" aria-label="正在进入能量纪元">
+  <div class="boot__inner">
+    <div class="boot__top"><span>ENERGY EPOCH / 2026</span><span>AI WEBSITE · 001</span></div>
+    <div class="boot__mark">能量纪元<em>一块煤的碳中和之旅 · 向风车冲锋</em></div>
+    <div class="boot__line"><i></i></div>
+    <div class="boot__meta"><span id="bootStatus">载入能源数据…</span><span id="bootPct">00</span></div>
+  </div>
+  <button class="boot__skip" id="bootSkip" type="button">跳过 / SKIP</button>
+</div>
+<a class="skip" href="#ch1">跳到正文</a>
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="cursorTrail" aria-hidden="true"></canvas>
+
+<nav class="rail" aria-label="章节导航">
+  <a href="#home" data-spy="home" class="active"><span class="txt">序 · 能量纪元</span><span class="dot"></span></a>
+  <a href="#ch1" data-spy="ch1"><span class="txt">01 · 黑色太阳</span><span class="dot"></span></a>
+  <a href="#ch2" data-spy="ch2"><span class="txt">02 · 能量变形记</span><span class="dot"></span></a>
+</nav>
+
+<!-- ================= 首屏 ================= -->
+<header class="hero" id="home">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-top">
+    <div class="wrap hero-top-inner">
+      <span class="wordmark">能量纪元<em>ENERGY EPOCH</em></span>
+      <span class="credit">首届「智核杯」AI 创作大赛 · 堂吉柯德 · 康健慧</span>
+    </div>
+  </div>
+
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">AI 网站创作赛道 · 中国矿业大学 · 康健慧</p>
+      <h1 class="hero-title"><span>能量</span><span>纪元</span></h1>
+      <p class="hero-sub">一块煤的碳中和之旅</p>
+      <p class="hero-lead">四十六亿年前，太阳把能量存进森林；<br>三亿年前，大地把它压成一块煤；<br><b>今天，我们想把它还给未来。</b></p>
+      <div class="hero-actions">
+        <a class="btn" href="#ch1">开始旅程<span class="btn__arrow">↓</span></a>
+        
+        <span class="hero-hint">开发中版本 · 快照</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="vitrine">
+        <div class="coal-glow" aria-hidden="true"></div>
+        <canvas id="coal3d" role="img" tabindex="0" aria-label="可用鼠标拖动旋转、方向键左右转动的煤块三维标本；WebGL 不可用时显示静态煤块"></canvas>
+        <canvas id="coalMotes" aria-hidden="true"></canvas>
+        <span class="vitrine-hint">拖拽 / DRAG TO INSPECT</span>
+        <svg class="coal-svg" viewBox="0 0 440 440" role="img" aria-label="一块发光的煤：裂隙中透出橙色余烬">
+          <defs>
+            <radialGradient id="coalFill" cx="36%" cy="30%" r="86%">
+              <stop offset="0" stop-color="#2e3329"/>
+              <stop offset=".38" stop-color="#171a14"/>
+              <stop offset="1" stop-color="#050604"/>
+            </radialGradient>
+            <linearGradient id="emberLine" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffc48a"/>
+              <stop offset=".5" stop-color="#ff7a33"/>
+              <stop offset="1" stop-color="#b83b0e"/>
+            </linearGradient>
+            <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="softGlow" x="-120%" y="-120%" width="340%" height="340%">
+              <feGaussianBlur stdDeviation="16"/>
+            </filter>
+          </defs>
+          <ellipse cx="222" cy="404" rx="132" ry="13" fill="#000" opacity=".55"/>
+          <g class="coal-body">
+            <path d="M132 38 210 16 298 34 368 76 412 150 396 238 348 304 270 348 186 352 110 314 58 250 40 168 58 94 98 56Z" fill="url(#coalFill)" stroke="rgba(255,255,255,.09)" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M132 38 210 16 298 34 248 118 156 128 98 56Z" fill="#fff" opacity=".07"/>
+            <path d="M298 34 368 76 412 150 396 238 348 304 270 348 226 272 248 118Z" fill="#000" opacity=".42"/>
+            <path d="M40 168 58 250 110 314 186 352 200 250 156 128 58 94Z" fill="#000" opacity=".34"/>
+            <path d="M156 128 248 118 226 272 200 250Z" fill="#fff" opacity=".025"/>
+            <path d="M186 352 270 348 226 272Z" fill="#fff" opacity=".03"/>
+            <path d="M132 38 210 16 298 34" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M58 94 98 56" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1" stroke-linecap="round"/>
+            <ellipse cx="330" cy="80" rx="26" ry="14" fill="#fff" opacity=".05" transform="rotate(-28 330 80)"/>
+            <g filter="url(#glow)" fill="none" stroke="url(#emberLine)">
+              <path class="crack c1" d="M156 128c14 42 2 76 30 116 16 22 10 56-4 80" stroke-width="2.3"/>
+              <path class="crack c2" d="M248 118c-10 42 8 72-4 110-10 34 4 60 22 84" stroke-width="1.7"/>
+              <path class="crack c3" d="M186 244c34-8 52 6 84 0" stroke-width="2"/>
+              <path class="crack c4" d="M244 228c18 4 36 10 56 10" stroke-width="1.2" opacity=".7"/>
+            </g>
+            <circle class="hot" cx="186" cy="244" r="2.8" fill="#ffc48a" filter="url(#glow)"/>
+            <circle class="hot h2" cx="244" cy="228" r="2" fill="#ff9a55" filter="url(#glow)"/>
+            <circle cx="330" cy="80" r="14" fill="#ff7a33" opacity=".14" filter="url(#softGlow)"/>
+          </g>
+          <g opacity=".9" fill="#141610" stroke="rgba(255,255,255,.06)" stroke-width=".8">
+            <path d="M74 374 90 364 106 372 98 386 80 384Z"/>
+            <path d="M330 380 342 371 354 379 347 389 335 388Z"/>
+          </g>
+        </svg>
+        <div class="specimen"><span>展品 0001 · 一块煤</span><span><b>约 3 亿年</b> · 29.31 MJ/kg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="wrap">
+      <div class="hero-stats">
+        <div class="stat"><div class="stat__v tnum">29.31<small>MJ</small></div><div class="stat__l">1 千克标准煤的能量</div></div>
+        <div class="stat"><div class="stat__v tnum">302.4<small>g</small></div><div class="stat__l">全国煤电每度电耗标准煤（2024）</div></div>
+        <div class="stat"><div class="stat__v tnum">51.4<small>%</small></div><div class="stat__l">2025 年煤炭占能源消费比重</div></div>
+        <div class="stat"><div class="stat__v tnum">21.7<small>%</small></div><div class="stat__l">2025 年一次电力及其他能源占比</div></div>
+      </div>
+      <p class="hero-source">数据：国家统计局《2025 年国民经济和社会发展统计公报》、中国电力企业联合会</p>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true">SCROLL</span>
+</header>
+
+<main>
+
+<!-- ================= 01 黑色太阳 ================= -->
+<section class="section" id="ch1" aria-labelledby="ch1-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 / 起源<i></i></div>
+      <div>
+        <h2 class="sec-title" id="ch1-title">黑色太阳</h2>
+        <p class="sec-lead">煤不是"石头"，而是一段被压缩的时光。石炭纪的森林把阳光变成有机物，又在缺氧的水底与地层深处，被温度、压力和漫长的时间改写成另一种形态。</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="body-copy reveal">
+        <p>大约 <strong>3.5 亿年前</strong>，地球上生长着大片蕨类森林。植物通过光合作用，把太阳的能量锁进碳氢化合物里。</p>
+        <p>当这些植物倒伏在沼泽中，缺氧的环境让它们无法完全腐烂；泥沙一层层覆盖，地温与地压把它们慢慢压成泥炭、褐煤、烟煤，直至无烟煤。</p>
+        <p>碳含量从约 <strong>55%</strong> 升到 <strong>95%</strong>，热值从每千克 8 兆焦升到 33 兆焦。我们把它叫作"煤"，本质上，它是一块被地质时间压缩的太阳能板。</p>
+        <div class="facts">
+          <div class="fact"><div class="fact__v tnum">3.59–2.99</div><div class="fact__l">亿年前 · 石炭纪成煤期</div></div>
+          <div class="fact"><div class="fact__v tnum">55 → 95%</div><div class="fact__l">碳含量：泥炭到无烟煤</div></div>
+          <div class="fact"><div class="fact__v tnum">8 → 33</div><div class="fact__l">MJ/kg · 热值变化</div></div>
+        </div>
+      </div>
+
+      <div class="morph-card reveal reveal-d1">
+        <div class="morph-head"><span>TIME COMPRESSOR / 时间压缩器</span><b id="morphStageName">泥炭</b></div>
+        <div class="morph-stage" id="morphStage" style="--sample-fill:#3a2e1f;--crack-op:.18">
+          <div class="morph-glow" aria-hidden="true"></div>
+          <svg class="morph-svg" viewBox="0 0 200 200" role="img" aria-label="随滑块变化的煤样：从泥炭到无烟煤">
+            <defs>
+              <filter id="morphGlow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="100" cy="182" rx="58" ry="6" fill="#000" opacity=".45"/>
+            <path class="sample-fill" d="M58 24c19-10 46-12 68-2 22 10 36 28 38 50 2 22-9 47-27 62-17 14-43 21-62 15-20-6-37-21-45-41-8-20-5-44 7-60 5-7 12-17 21-24Z" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+            <path class="sample-hi" d="M58 24 84 62 70 100 34 66Z"/>
+            <path class="sample-hi" d="M126 22 118 64 156 112 164 60Z" opacity=".025"/>
+            <g>
+              <path class="sample-crack" d="M64 52c14 16 8 36 22 50 10 10 8 30-2 42"/>
+              <path class="sample-crack" d="M134 62c-6 22 6 34 0 52-4 14 2 26 12 36"/>
+              <path class="sample-crack" d="M86 102c18-4 28 4 48 2"/>
+            </g>
+            <circle cx="86" cy="102" r="2" fill="#ffb066" opacity=".9"/>
+          </svg>
+        </div>
+        <div class="morph-readout">
+          <div><div class="k">碳含量</div><div class="v"><span id="morphCarbon">55</span><small>%</small></div></div>
+          <div><div class="k">热值</div><div class="v"><span id="morphMJ">8</span><small>MJ/kg</small></div></div>
+          <div><div class="k">埋藏深度</div><div class="v" id="morphDepth" style="font-size:clamp(18px,2vw,24px)">地表</div></div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><label for="morphRange">拖动，经历 3 亿年</label><b id="morphPct">0%</b></div>
+          <input type="range" id="morphRange" min="0" max="100" value="0" step="1" aria-label="成煤时间压缩滑块，从泥炭到无烟煤">
+          <div class="slider-scale"><span>泥炭 · 今天</span><span>褐煤</span><span>烟煤</span><span>无烟煤 · 3 亿年</span></div>
+        </div>
+        <div class="stage-tag"><span class="dot"></span>形成需要数百万年，燃烧只需要几分钟</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 能量变形记 ================= -->
+<section class="section" id="ch2" aria-labelledby="ch2-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 / 转换<i></i></div>
+      <div>
+        <h2 class="sec-title" id="ch2-title">能量变形记</h2>
+        <p class="sec-lead">一块煤的能量，要经过三次"变形"才能变成你插座里的电。每一次变形，都有一部分能量以热的形式散失——这就是煤电效率天然存在天花板的原因。</p>
+      </div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-flow reveal" aria-hidden="false">
+        <div class="flow-step">
+          <span class="idx">STEP 01</span>
+          <div class="flow-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M10 34 22 14l6 10 4-6 6 16z" fill="rgba(231,180,90,.14)" stroke-linejoin="round"/>
+              <path d="M9 38h30" stroke="rgba(238,240,228,.25)"/>
+              <circle cx="16" cy="20" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <h4>化学能</h4><p>煤中的碳与氢，储存着远古太阳的能量</p>
+        </div>
+        <div class="flow-step">
+          <span class="idx">STEP 02</span>
+          <span class="loss">排烟 / 散热<br>约 6%</span>
+          <div class="flow-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path class="flame" d="M24 6c6 9 12 13 12 22a12 12 0 1 1-24 0c0-9 6-13 12-22z" fill="rgba(255,122,51,.18)" stroke-linejoin="round"/>
+              <path class="flame" d="M24 22c3 4 5 6 5 9a5 5 0 1 1-10 0c0-3 2-5 5-9z" fill="rgba(255,180,100,.4)" stroke="none"/>
+            </svg>
+          </div>
+          <h4>热能</h4><p>锅炉把水加热成高温高压蒸汽</p>
+        </div>
+        <div class="flow-step">
+          <span class="idx">STEP 03</span>
+          <span class="loss">冷端排热<br>最大损失</span>
+          <div class="flow-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <g class="turbine" style="transform-origin:24px 24px">
+                <circle cx="24" cy="24" r="3.2" fill="rgba(231,180,90,.7)" stroke="none"/>
+                <path d="M24 21c2-7 7-10 12-9-2 5-6 8-9 9M27 24c7 2 10 7 9 12-5-2-8-6-9-9M24 27c-2 7-7 10-12 9 2-5 6-8 9-9M21 24c-7-2-10-7-9-12 5 2 8 6 9 9"/>
+              </g>
+              <circle cx="24" cy="24" r="16" stroke="rgba(238,240,228,.14)"/>
+            </svg>
+          </div>
+          <h4>机械能</h4><p>高温蒸汽推动汽轮机高速旋转</p>
+        </div>
+        <div class="flow-step">
+          <span class="idx">STEP 04</span>
+          <div class="flow-icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M27 5 12 27h9l-3 16 16-24h-9z" fill="rgba(231,180,90,.16)" stroke-linejoin="round"/>
+              <circle cx="24" cy="24" r="20" stroke="rgba(238,240,228,.1)" stroke-dasharray="2 6"/>
+            </svg>
+          </div>
+          <h4>电能</h4><p>发电机输出电能，经升压后送入电网</p>
+        </div>
+      </div>
+
+      <div class="energy-bar reveal reveal-d1">
+        <div class="energy-bar-head"><span>输入 100 份煤的化学能</span><span><b id="ebarOut">40.7</b> 份变成电</span></div>
+        <div class="ebar" role="img" aria-label="能量流向条：约 59.3% 成为损失，40.7% 变成电能">
+          <div class="ebar__loss" id="ebarLoss"></div>
+          <div class="ebar__out" id="ebarOutBar"></div>
+        </div>
+        <div class="ebar-legend">
+          <span class="l"><i class="sw sw--loss"></i><span id="ebarLossTxt">损失 59.3%（冷凝排热为主）</span></span>
+          <span class="l"><i class="sw sw--out"></i><span>有效电能</span></span>
+        </div>
+      </div>
+
+      <div class="lab-panel">
+        <div class="lab-controls reveal">
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="effRange">供电效率</label><output id="effOut" for="effRange">40.7%</output></div>
+            <input type="range" id="effRange" min="30" max="48" step="0.1" value="40.7" aria-label="煤电供电效率，30% 到 48%">
+            <div class="slider-scale"><span>30% 老旧机组</span><span>48% 超超临界</span></div>
+            <div class="presets" role="group" aria-label="效率预设">
+              <button class="preset" data-eff="33" type="button">老旧机组 33%</button>
+              <button class="preset on" data-eff="40.7" type="button">全国平均 40.7%</button>
+              <button class="preset" data-eff="48" type="button">超超临界 48%</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-head"><label for="kwhRange">要发多少度电</label><output id="kwhOut" for="kwhRange">1,000 度</output></div>
+            <input type="range" id="kwhRange" min="100" max="10000" step="100" value="1000" aria-label="目标发电量，100 到 10000 度">
+            <div class="slider-scale"><span>100 度</span><span>10,000 度</span></div>
+          </div>
+          <div class="lab-insight" id="labInsight">把效率从 40.7% 提到 48%，同样的 1,000 度电，可以少烧 <b>约 72 千克</b>标准煤，少排 <b>约 196 千克</b>二氧化碳。</div>
+        </div>
+
+        <div class="lab-readout reveal reveal-d1" aria-live="polite">
+          <div class="ro ro--accent"><div class="k">需要标准煤</div><div class="v"><span id="coalOut">302</span><small>kg</small></div></div>
+          <div class="ro"><div class="k">排放二氧化碳</div><div class="v"><span id="co2Out">821</span><small>kg</small></div></div>
+          <div class="ro"><div class="k">每度电耗煤</div><div class="v"><span id="gceOut">302</span><small>g</small></div></div>
+          <div class="ro ro--green"><div class="k">相当于植树</div><div class="v"><span id="treeOut">45</span><small>棵·年</small></div></div>
+        </div>
+      </div>
+      <p class="note reveal" style="margin-top:24px">口径说明：供电效率按"上网电量 / 燃料热值"计；煤耗按 1 千克标准煤 = 29.31 兆焦换算；排放按标准煤约 2.72 千克二氧化碳 / 千克估算。全国 6000 千瓦及以上火电厂 2024 年供电标准煤耗为 302.4 克/千瓦时，净效率约 40.7%（中国电力企业联合会）。植树换算按每棵树每年吸收约 18.3 千克二氧化碳估算。</p>
+    </div>
+  </div>
+</section>
+
+
+
+<figure class="photo-band photo-band--grid" aria-label="影像间奏：落日下的输电铁塔">
+  <div class="photo-band__media" aria-hidden="true"></div>
+  <div class="wrap photo-band__copy">
+    <p class="eyebrow">影像 / BETWEEN NUMBERS</p>
+    <blockquote>“电不会自己到达。它要先穿过旷野。”</blockquote>
+    <span class="photo-band__credit">Kkiefuik / Wikimedia Commons · CC BY 4.0</span>
+  </div>
+</figure>
+
+
+
+
+
+
+
+<figure class="photo-band photo-band--wind" aria-label="影像间奏：阿尔塔蒙特山口的风机">
+  <div class="photo-band__media" aria-hidden="true"></div>
+  <div class="wrap photo-band__copy">
+    <p class="eyebrow">影像 / AFTER THE MODEL</p>
+    <blockquote>“所有的推演，最后都要落到风里。”</blockquote>
+    <span class="photo-band__credit">Levi Clancy / Wikimedia Commons · CC0</span>
+  </div>
+</figure>
+
+
+
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+  <button class="lightbox__close" id="lightboxClose" type="button">关闭 ×</button>
+  <div class="lightbox__frame">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox__cap"><b id="lightboxTitle"></b><p id="lightboxCredit"></p></div>
+  </div>
+</div>
+
+
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="wordmark">能量纪元<em>ENERGY EPOCH</em></span>
+        <p class="foot-lead">一座关于能源转型的互动科普馆，也是康健慧写给 2060 年的一封信。跟随一块煤走过 3 亿年，看懂煤电、能源结构与一度电的碳账本，再亲手设计 2050 年的电力配方。</p>
+        <span class="foot-tag">首届"智核杯"AI 创作大赛 · AI 网站创作赛道 · 堂吉柯德</span>
+      </div>
+      <div>
+        <h4>DATA / 数据来源</h4>
+        <ul>
+          <li>国家统计局《2025 年国民经济和社会发展统计公报》</li>
+          <li>国家统计局历年能源消费构成</li>
+          <li>中国电力企业联合会：2024 年火电供电标准煤耗</li>
+          <li>生态环境部、国家统计局：2022 年电力二氧化碳排放因子</li>
+          <li>IPCC 第五次评估报告（AR5）：全生命周期碳排放中位数</li>
+          <li>图片：Wikimedia Commons（CC0 / CC BY 2.0 / CC BY 3.0 / CC BY 4.0）</li>
+        </ul>
+      </div>
+      <div>
+        <h4>CREDITS / 作品信息</h4>
+        <ul>
+          <li>队名：堂吉柯德（个人参赛）</li>
+          <li>作者：康健慧</li>
+          <li>学校：中国矿业大学</li>
+          <li>专业：能源科学与工程 · 2026 级</li>
+          <li>作品：《能量纪元：一块煤的碳中和之旅》</li>
+          <li>创作时间：2026 年 11 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 堂吉柯德 · 康健慧 · 中国矿业大学</span>
+      <span>AI 辅助创作 · 数据经人工核对 · 科普示意，不作为决策依据</span>
+    </div>
+  </div>
+</footer>
+
+<section class="finale" id="finale" aria-labelledby="finale-title">
+  <div class="finale-bg" aria-hidden="true"></div>
+  <div class="finale-stars" aria-hidden="true"></div>
+  <div class="wrap finale-wrap">
+    <div class="finale-copy">
+      <p class="eyebrow">永不落幕 / STILL TURNING</p>
+      <h2 class="finale-title" id="finale-title">风还在吹<em>。</em></h2>
+      <p>煤会用完，数据会更新，模型会过时；只有风还会继续吹过山顶。十二个章节结束之后，能量纪元没有终点——它只是把下一次选择，交还给你。</p>
+    </div>
+  </div>
+  <div class="finale-turbines" aria-hidden="true">
+    <div class="finale-turbine t1"><span class="ft-tower"></span><span class="ft-rotor"><span></span><span></span><span></span><i class="ft-hub"></i></span></div>
+    <div class="finale-turbine t2"><span class="ft-tower"></span><span class="ft-rotor"><span></span><span></span><span></span><i class="ft-hub"></i></span></div>
+    <div class="finale-turbine t3"><span class="ft-tower"></span><span class="ft-rotor"><span></span><span></span><span></span><i class="ft-hub"></i></span></div>
+  </div>
+  <div class="finale-ticker" aria-hidden="true">
+    <div class="finale-ticker__track">
+      <span>煤 · 3 亿年</span><span>火电 · 302.4 gce/kWh</span><span>电力因子 · 0.5366 kgCO₂/kWh</span><span>风电 · 11 gCO₂e/kWh</span><span>光伏 · 48 gCO₂e/kWh</span><span>2060 · 碳中和</span>
+      <span>煤 · 3 亿年</span><span>火电 · 302.4 gce/kWh</span><span>电力因子 · 0.5366 kgCO₂/kWh</span><span>风电 · 11 gCO₂e/kWh</span><span>光伏 · 48 gCO₂e/kWh</span><span>2060 · 碳中和</span>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   能量纪元 · 交互脚本
+   ============================================================ */
+(function(){
+  'use strict';
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var clamp = function(v,a,b){return Math.max(a,Math.min(b,v))};
+  var fmt = function(n,d){ d=d==null?0:d; return Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+  var fmt2 = function(n){ return (Math.round(n*10)/10).toFixed(1); };
+
+  /* ---------- 滚动进度 & 章节导轨 ---------- */
+  function initScroll(){
+    var bar = $('#progress');
+    var links = $$('.rail a');
+    var sections = links.map(function(a){
+      var el = document.querySelector(a.getAttribute('href'));
+      return el ? {el:el, link:a} : null;
+    }).filter(Boolean);
+
+    function onScroll(){
+      var h = document.documentElement;
+      var sc = h.scrollTop || document.body.scrollTop;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (sc / max * 100) : 0) + '%';
+      var mid = sc + window.innerHeight * 0.38;
+      var current = sections[0];
+      sections.forEach(function(s){ if(s.el.offsetTop <= mid) current = s; });
+      links.forEach(function(a){ a.classList.toggle('active', a === current.link); });
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  }
+
+  /* ---------- 滚动揭示 ---------- */
+  function initReveal(){
+    var items = $$('.reveal');
+    if(!('IntersectionObserver' in window) || reduce){ items.forEach(function(el){el.classList.add('in')}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0.12});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- 首屏余烬粒子 ---------- */
+  function initEmbers(){
+    var cv = $('#embers'); if(!cv || reduce) return;
+    var ctx = cv.getContext('2d'); if(!ctx) return;
+    var w = 0, h = 0, dpr = 1, parts = [], running = true, raf = 0;
+    function resize(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function spawn(initial){
+      parts.push({
+        x: Math.random()*w,
+        y: initial ? Math.random()*h : h + Math.random()*60,
+        r: 0.6 + Math.random()*1.9,
+        vy: 0.12 + Math.random()*0.45,
+        vx: (Math.random()-0.5)*0.22,
+        a: 0.12 + Math.random()*0.5,
+        ph: Math.random()*6.28,
+        hue: 18 + Math.random()*30
+      });
+    }
+    function init(){ resize(); parts = []; var n = Math.min(90, Math.round(w/16)); for(var i=0;i<n;i++) spawn(true); }
+    function tick(t){
+      if(!running) return;
+      ctx.clearRect(0,0,w,h);
+      ctx.globalCompositeOperation = 'lighter';
+      for(var i=parts.length-1;i>=0;i--){
+        var p = parts[i];
+        p.y -= p.vy; p.x += p.vx + Math.sin(t*0.0006 + p.ph)*0.12;
+        if(p.y < -20 || p.x < -30 || p.x > w+30){ parts.splice(i,1); spawn(false); continue; }
+        var tw = 0.65 + 0.35*Math.sin(t*0.0016 + p.ph);
+        ctx.beginPath();
+        ctx.fillStyle = 'hsla(' + p.hue + ',100%,62%,' + (p.a*tw) + ')';
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    init(); raf = requestAnimationFrame(tick);
+    window.addEventListener('resize', function(){ resize(); });
+    var hero = $('.hero');
+    if('IntersectionObserver' in window && hero){
+      new IntersectionObserver(function(en){
+        running = en[0].isIntersecting;
+        if(running){ cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+      }, {threshold:0.02}).observe(hero);
+    }
+  }
+
+  /* ---------- 01 时间压缩器 ---------- */
+  function initMorph(){
+    var range = $('#morphRange'); if(!range) return;
+    var stageEl = $('#morphStage');
+    var stages = [
+      {name:'泥炭', carbon:55, mj:8,  depth:'地表', fill:'#3a2e1f', op:.16},
+      {name:'褐煤', carbon:70, mj:15, depth:'数百米', fill:'#2f2418', op:.32},
+      {name:'烟煤', carbon:85, mj:27, depth:'一千米', fill:'#1b1a15', op:.62},
+      {name:'无烟煤', carbon:95, mj:33, depth:'数千米', fill:'#101210', op:.9}
+    ];
+    var nameEl = $('#morphStageName'), carbonEl = $('#morphCarbon'), mjEl = $('#morphMJ'),
+        depthEl = $('#morphDepth'), pctEl = $('#morphPct');
+    function update(){
+      var v = +range.value, pos = v/100*(stages.length-1), i = Math.min(stages.length-2, Math.floor(pos)), t = pos - i;
+      var a = stages[i], b = stages[i+1];
+      var stage = t < 0.5 ? a : b;
+      var carbon = Math.round(a.carbon + (b.carbon-a.carbon)*t);
+      var mj = Math.round((a.mj + (b.mj-a.mj)*t)*10)/10;
+      var fill = t < 0.5 ? a.fill : b.fill;
+      var op = a.op + (b.op-a.op)*t;
+      nameEl.textContent = stage.name;
+      carbonEl.textContent = carbon;
+      mjEl.textContent = mj;
+      depthEl.textContent = stage.depth;
+      pctEl.textContent = v + '%';
+      stageEl.style.setProperty('--sample-fill', fill);
+      stageEl.style.setProperty('--crack-op', op);
+      range.style.setProperty('--p', v + '%');
+    }
+    range.addEventListener('input', update);
+    update();
+  }
+
+  /* ---------- 02 能量变形记 ---------- */
+  function initLab(){
+    var eff = $('#effRange'), kwh = $('#kwhRange'); if(!eff || !kwh) return;
+    var effOut = $('#effOut'), kwhOut = $('#kwhOut'),
+        coalOut = $('#coalOut'), co2Out = $('#co2Out'), gceOut = $('#gceOut'), treeOut = $('#treeOut'),
+        ebarOut = $('#ebarOut'), ebarLoss = $('#ebarLoss'), ebarLossTxt = $('#ebarLossTxt'), insight = $('#labInsight'),
+        presets = $$('.preset');
+    var MJ_PER_KGCE = 29.31, CO2_PER_KGCE = 2.72, TREE_KG = 18.3;
+    function gcePerKwh(e){ return 3600 / (MJ_PER_KGCE * (e/100)); }
+    function update(){
+      var e = +eff.value, k = +kwh.value;
+      var gce = gcePerKwh(e);
+      var coalKg = gce * k / 1000;
+      var co2 = coalKg * CO2_PER_KGCE;
+      var trees = co2 / TREE_KG;
+      effOut.textContent = fmt2(e) + '%';
+      kwhOut.textContent = fmt(k) + ' 度';
+      coalOut.textContent = fmt(coalKg);
+      co2Out.textContent = fmt(co2);
+      gceOut.textContent = fmt(gce);
+      treeOut.textContent = fmt(trees);
+      ebarOut.textContent = fmt2(e);
+      var loss = 100 - e;
+      ebarLoss.style.width = loss + '%';
+      ebarLossTxt.textContent = '损失 ' + fmt2(loss) + '%（冷凝排热为主）';
+      // 效率提升到 48% 的收益
+      var g48 = gcePerKwh(48), coal48 = g48 * k / 1000;
+      var saveCoal = Math.max(0, coalKg - coal48), saveCo2 = saveCoal * CO2_PER_KGCE;
+      insight.innerHTML = '把效率从 ' + fmt2(e) + '% 提到 <b>48%</b>，同样的 ' + fmt(k) + ' 度电，可以少烧 <b>约 ' + fmt(saveCoal) + ' 千克</b>标准煤，少排 <b>约 ' + fmt(saveCo2) + ' 千克</b>二氧化碳。';
+      eff.style.setProperty('--p', ((e-30)/18*100) + '%');
+      kwh.style.setProperty('--p', ((k-100)/9900*100) + '%');
+      presets.forEach(function(b){ b.classList.toggle('on', Math.abs(+b.dataset.eff - e) < 0.05); });
+    }
+    eff.addEventListener('input', update);
+    kwh.addEventListener('input', update);
+    presets.forEach(function(b){ b.addEventListener('click', function(){ eff.value = b.dataset.eff; update(); }); });
+    update();
+  }
+
+  /* ---------- 03 能源结构图 ---------- */
+  function initMixChart(){
+    var svg = document.getElementById('mixChart'); if(!svg) return;
+    var tip = document.getElementById('mixTip');
+    var legend = document.getElementById('mixLegend');
+    var W = 1000, H = 470, pl = 78, pr = 26, pt = 48, pb = 58;
+    var iw = W - pl - pr, ih = H - pt - pb;
+    var DATA = [
+      {year:1978, coal:70.7, oil:22.7, gas:3.2, other:3.4},
+      {year:1990, coal:76.2, oil:16.6, gas:2.1, other:5.1},
+      {year:2000, coal:69.2, oil:22.2, gas:2.2, other:6.4},
+      {year:2010, coal:68.0, oil:18.6, gas:4.4, other:9.0},
+      {year:2020, coal:56.7, oil:18.9, gas:8.4, other:16.0},
+      {year:2025, coal:51.4, oil:18.2, gas:8.7, other:21.7}
+    ];
+    var SERIES = [
+      {k:'coal', name:'煤炭', color:'#b5713f'},
+      {k:'oil', name:'石油', color:'#5d6b78'},
+      {k:'gas', name:'天然气', color:'#cbb68d'},
+      {k:'other', name:'一次电力及其他', color:'#62d09b'}
+    ];
+    function x(y){ return pl + (y - 1978) / (2025 - 1978) * iw; }
+    function yy(v){ return pt + (1 - v / 100) * ih; }
+    var cum = DATA.map(function(){ return 0; });
+    var bands = SERIES.map(function(s){
+      var top = DATA.map(function(d,i){ return cum[i] + d[s.k]; });
+      var bottom = cum.slice();
+      cum = top.slice();
+      return {s:s, top:top, bottom:bottom};
+    });
+    function bandPath(b){
+      var d = '';
+      for(var i=0;i<DATA.length;i++){ d += (i===0?'M':'L') + x(DATA[i].year).toFixed(1) + ' ' + yy(b.top[i]).toFixed(1); }
+      for(var j=DATA.length-1;j>=0;j--){ d += 'L' + x(DATA[j].year).toFixed(1) + ' ' + yy(b.bottom[j]).toFixed(1); }
+      return d + 'Z';
+    }
+    var out = [];
+    // 网格与纵轴
+    [0,25,50,75,100].forEach(function(v){
+      out.push('<line x1="'+pl+'" x2="'+(pl+iw)+'" y1="'+yy(v).toFixed(1)+'" y2="'+yy(v).toFixed(1)+'" stroke="rgba(238,240,228,'+(v===0?.16:.065)+')" stroke-width="1"/>');
+      out.push('<text class="ax-y" x="'+(pl-12)+'" y="'+(yy(v)+3.5).toFixed(1)+'" text-anchor="end">'+v+'%</text>');
+    });
+    // 柱带
+    bands.forEach(function(b){
+      out.push('<path class="band band-'+b.s.k+'" data-k="'+b.s.k+'" d="'+bandPath(b)+'" fill="'+b.s.color+'" fill-opacity=".9" stroke="rgba(10,12,9,.35)" stroke-width=".8"/>');
+    });
+    // 年份刻度
+    DATA.forEach(function(d){
+      out.push('<line x1="'+x(d.year).toFixed(1)+'" x2="'+x(d.year).toFixed(1)+'" y1="'+(pt+ih)+'" y2="'+(pt+ih+5)+'" stroke="rgba(238,240,228,.2)" stroke-width="1"/>');
+      out.push('<text class="lbl-year" x="'+x(d.year).toFixed(1)+'" y="'+(H-24)+'" text-anchor="middle">'+d.year+'</text>');
+    });
+    out.push('<line id="mixFocus" x1="0" x2="0" y1="'+pt+'" y2="'+(pt+ih)+'" stroke="rgba(243,217,164,.55)" stroke-width="1" stroke-dasharray="3 5" opacity="0"/>');
+    var dots = '';
+    SERIES.forEach(function(s){
+      dots += '<circle class="mix-dot mix-dot-'+s.k+'" r="3.4" fill="'+s.color+'" stroke="#0a0c09" stroke-width="1.5" opacity="0"/>';
+    });
+    out.push('<g id="mixDots">'+dots+'</g>');
+    svg.innerHTML = out.join('');
+
+    var focusLine = svg.querySelector('#mixFocus');
+    var dotEls = Array.prototype.slice.call(svg.querySelectorAll('.mix-dot'));
+    var bandEls = Array.prototype.slice.call(svg.querySelectorAll('.band'));
+    var active = -1, focusKey = null;
+
+    function show(i, clientX){
+      if(i < 0 || i >= DATA.length) return;
+      active = i;
+      var d = DATA[i];
+      var xv = x(d.year);
+      focusLine.setAttribute('x1', xv); focusLine.setAttribute('x2', xv); focusLine.setAttribute('opacity','1');
+      var acc = 0;
+      SERIES.forEach(function(s, si){
+        acc += d[s.k];
+        dotEls[si].setAttribute('cx', xv);
+        dotEls[si].setAttribute('cy', yy(acc));
+        dotEls[si].setAttribute('opacity', focusKey && focusKey !== s.k ? '.15' : '1');
+      });
+      if(tip){
+        tip.hidden = false;
+        tip.innerHTML = '<div class="y">'+d.year+' 年</div>' + SERIES.map(function(s){
+          return '<div class="r"><span><i style="background:'+s.color+'"></i>'+s.name+'</span><b>'+d[s.k].toFixed(1)+'%</b></div>';
+        }).join('');
+        var pct = Math.min(86, Math.max(14, xv / W * 100));
+        tip.style.left = pct + '%';
+        tip.style.transform = 'translateX(-50%)';
+      }
+    }
+    function hide(){
+      active = -1;
+      if(focusLine) focusLine.setAttribute('opacity','0');
+      dotEls.forEach(function(el){ el.setAttribute('opacity','0'); });
+      if(tip) tip.hidden = true;
+    }
+    function nearest(clientX){
+      var rect = svg.getBoundingClientRect();
+      var px = (clientX - rect.left) / rect.width * W;
+      var best = 0, bd = 1e9;
+      DATA.forEach(function(d,i){ var dd = Math.abs(x(d.year) - px); if(dd < bd){ bd = dd; best = i; } });
+      return best;
+    }
+    svg.addEventListener('pointermove', function(e){ show(nearest(e.clientX), e.clientX); });
+    svg.addEventListener('pointerdown', function(e){ show(nearest(e.clientX), e.clientX); });
+    svg.addEventListener('pointerleave', hide);
+    svg.addEventListener('pointercancel', hide);
+
+    if(legend){
+      legend.addEventListener('click', function(e){
+        var btn = e.target.closest('button'); if(!btn) return;
+        var k = btn.getAttribute('data-k');
+        focusKey = (focusKey === k) ? null : k;
+        legend.querySelectorAll('button').forEach(function(b){
+          b.classList.toggle('on', b.getAttribute('data-k') === focusKey);
+          b.classList.toggle('dim', !!focusKey && b.getAttribute('data-k') !== focusKey);
+        });
+        bandEls.forEach(function(el){
+          el.classList.toggle('dim', !!focusKey && el.getAttribute('data-k') !== focusKey);
+        });
+        if(active >= 0) show(active); else hide();
+      });
+    }
+  }
+
+  /* ---------- 04 一度电的账本 ---------- */
+  function initLife(){
+    var kwh = document.getElementById('lifeKwh'); if(!kwh) return;
+    var out = document.getElementById('lifeKwhOut');
+    var scCoal = document.getElementById('scCoal'), trCoal = document.getElementById('trCoal'),
+        scAvg = document.getElementById('scAvg'), trAvg = document.getElementById('trAvg'),
+        scWind = document.getElementById('scWind'), trWind = document.getElementById('trWind'),
+        insight = document.getElementById('lifeInsight');
+    var F = {coal:820, avg:536.6, wind:11}, TREE = 18.3;
+    function update(){
+      var k = +kwh.value;
+      var coal = k * F.coal / 1000, avg = k * F.avg / 1000, wind = k * F.wind / 1000;
+      out.textContent = fmt(k) + ' 度';
+      scCoal.textContent = fmt(coal) + ' kg'; trCoal.textContent = fmt(coal / TREE) + ' 棵·年';
+      scAvg.textContent = fmt(avg) + ' kg'; trAvg.textContent = fmt(avg / TREE) + ' 棵·年';
+      scWind.textContent = fmt(wind) + ' kg'; trWind.textContent = fmt(wind / TREE) + ' 棵·年';
+      var diff = (coal - wind) / 1000;
+      insight.innerHTML = '如果这 ' + fmt(k) + ' 度电从煤电换成风电，一年少排约 <b>' + diff.toFixed(2) + ' 吨</b>二氧化碳，相当于 <span class="green">' + fmt(diff * 1000 / TREE) + ' 棵树</span>吸收一年。';
+      kwh.style.setProperty('--p', ((k - 500) / 7500 * 100) + '%');
+    }
+    kwh.addEventListener('input', update);
+    update();
+  }
+
+  /* ---------- 05 我的碳账户 ---------- */
+  function initCarbon(){
+    var dorm = document.getElementById('dormKwh'); if(!dorm) return;
+    var checks = Array.prototype.slice.call(document.querySelectorAll('#actionList input[type="checkbox"]'));
+    var treeRow = document.getElementById('treeRow');
+    var TREE = '<svg class="tree" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1.5 18 12h-3.5L20 21H4l5.5-9H6Z" fill="currentColor"/><rect x="11" y="21" width="2" height="8.5" rx="1" fill="currentColor" opacity=".55"/></svg>';
+    if(treeRow){ treeRow.innerHTML = new Array(8).fill(TREE).join(''); }
+    var trees = treeRow ? Array.prototype.slice.call(treeRow.children) : [];
+    var els = {
+      kwh: document.getElementById('saveKwh'),
+      pct: document.getElementById('savePct'),
+      co2: document.getElementById('saveCo2'),
+      money: document.getElementById('saveMoney'),
+      trees: document.getElementById('saveTrees'),
+      four: document.getElementById('save4y'),
+      out: document.getElementById('dormKwhOut')
+    };
+    function update(){
+      var k = +dorm.value;
+      var pct = checks.reduce(function(s,c){ return s + (c.checked ? +c.getAttribute('data-save') : 0); }, 0);
+      var save = k * 12 * pct / 100;
+      var co2 = save * 0.5366;
+      var treeN = co2 / 18.3;
+      els.out.textContent = fmt(k) + ' 度';
+      els.kwh.textContent = fmt(save);
+      els.pct.textContent = pct + '%';
+      els.co2.textContent = fmt(co2) + ' kg';
+      els.money.textContent = fmt(save * 0.53) + ' 元';
+      els.trees.textContent = fmt(treeN) + ' 棵·年';
+      els.four.textContent = fmt(save * 4) + ' 度';
+      var lit = Math.min(8, Math.ceil(treeN / 2));
+      trees.forEach(function(el, i){ el.classList.toggle('on', i < lit); });
+      dorm.style.setProperty('--p', ((k - 60) / 540 * 100) + '%');
+    }
+    dorm.addEventListener('input', update);
+    checks.forEach(function(c){ c.addEventListener('change', update); });
+    update();
+  }
+
+  /* ---------- 06 当一天能源局长 ---------- */
+  function initGame(){
+    var bar = document.getElementById('gameBar'); if(!bar) return;
+    var legend = document.getElementById('gameLegend');
+    var storage = document.getElementById('gameStorage');
+    var RESET = {coal:58, gas:5, hydro:15, wind:10, solar:7, nuclear:5};
+    var DEF = {
+      coal:{name:'煤电', color:'#b5713f', carbon:820, stab:.95, cost:.35},
+      gas:{name:'天然气', color:'#8a7c63', carbon:490, stab:.90, cost:.55},
+      hydro:{name:'水电', color:'#5d9aa8', carbon:24, stab:.72, cost:.30},
+      wind:{name:'风电', color:'#62d09b', carbon:11, stab:.28, cost:.25},
+      solar:{name:'光伏', color:'#cbb68d', carbon:48, stab:.18, cost:.30},
+      nuclear:{name:'核电', color:'#8f7fd1', carbon:12, stab:.95, cost:.42}
+    };
+    var KEYS = ['coal','gas','hydro','wind','solar','nuclear'];
+    function cap(k){ return k.charAt(0).toUpperCase() + k.slice(1); }
+    var els = {};
+    KEYS.forEach(function(k){ els[k] = document.getElementById('g' + cap(k)); });
+    legend.innerHTML = KEYS.map(function(k){
+      return '<span class="lg"><i style="background:'+DEF[k].color+'"></i>'+DEF[k].name+' <b id="lg-'+k+'">0%</b></span>';
+    }).join('');
+    function update(){
+      var raw = {}, sum = 0;
+      KEYS.forEach(function(k){ raw[k] = +els[k].value; sum += raw[k]; });
+      if(sum <= 0){ KEYS.forEach(function(k){ raw[k] = 1; sum = KEYS.length; }); }
+      var share = {};
+      KEYS.forEach(function(k){
+        share[k] = raw[k] / sum * 100;
+        els[k].style.setProperty('--p', raw[k] + '%');
+      });
+      bar.innerHTML = KEYS.map(function(k){
+        if(share[k] <= 0) return '';
+        return '<span style="width:'+share[k].toFixed(2)+'%;background:'+DEF[k].color+'" title="'+DEF[k].name+' '+share[k].toFixed(1)+'%"></span>';
+      }).join('');
+      var carbon = 0, stab = 0, cost = 0;
+      KEYS.forEach(function(k){
+        carbon += share[k] / 100 * DEF[k].carbon;
+        stab += share[k] / 100 * DEF[k].stab * 100;
+        cost += share[k] / 100 * DEF[k].cost;
+        var lg = document.getElementById('lg-' + k);
+        if(lg) lg.textContent = share[k].toFixed(0) + '%';
+        var pctEl = document.getElementById('g' + cap(k) + 'Pct');
+        if(pctEl) pctEl.textContent = share[k].toFixed(0) + '%';
+      });
+      if(storage.checked){ stab += 8; cost += 0.03; }
+      var carbonOK = carbon < 50, stabOK = stab >= 55, costOK = cost <= 0.45;
+      document.getElementById('carbonVal').textContent = Math.round(carbon);
+      document.getElementById('stabVal').textContent = Math.round(stab);
+      document.getElementById('costVal').textContent = cost.toFixed(2);
+      document.getElementById('carbonBar').style.width = Math.min(100, carbon / 200 * 100) + '%';
+      document.getElementById('stabBar').style.width = Math.min(100, stab) + '%';
+      document.getElementById('costBar').style.width = Math.min(100, cost / 0.6 * 100) + '%';
+      document.getElementById('gaugeCarbon').classList.toggle('bad', !carbonOK);
+      document.getElementById('gaugeStab').classList.toggle('bad', !stabOK);
+      document.getElementById('gaugeCost').classList.toggle('bad', !costOK);
+      var v = document.getElementById('gameVerdict');
+      var title = document.getElementById('verdictTitle'), text = document.getElementById('verdictText');
+      var pass = carbonOK && stabOK && costOK;
+      v.classList.toggle('pass', pass); v.classList.toggle('fail', !pass);
+      if(pass){
+        title.textContent = '碳中和，可以交卷了';
+        text.textContent = '这张配方够清洁、够稳、也不贵。现实中的能源规划还要考虑土地、输电与产业，但取舍的逻辑，就是你现在做的这件事。';
+      } else if(!carbonOK && !stabOK){
+        title.textContent = '清洁与稳定，还没同时抓住';
+        text.textContent = '煤电要退，但风光的波动需要有东西接住。试试把煤电压到 10% 以下，同时把核电提到 20% 以上，或用储能兜底。';
+      } else if(!carbonOK){
+        title.textContent = '还不够绿';
+        text.textContent = '煤电占比每降 1 个百分点，电力碳强度大约下降 8 克。要把碳强度压到 50 克以下，煤电基本要降到 2% 左右。';
+      } else if(!stabOK){
+        title.textContent = '有点看天吃饭';
+        text.textContent = '风光占比高了，夜里和没风的时候可能没电。增加水电/核电，或勾选储能，把稳定性补回来。';
+      } else {
+        title.textContent = '成本超了预算';
+        text.textContent = '核电和储能都不便宜，风光便宜但需要配套。调低一部分核电，换成水电或风电，成本会更好看。';
+      }
+    }
+    KEYS.forEach(function(k){ els[k].addEventListener('input', update); });
+    storage.addEventListener('change', update);
+    var reset = document.getElementById('gameReset');
+    if(reset) reset.addEventListener('click', function(){
+      KEYS.forEach(function(k){ els[k].value = RESET[k]; });
+      storage.checked = false;
+      update();
+    });
+    update();
+  }
+
+  /* ---------- 07 知识闯关 ---------- */
+  function initQuiz(){
+    var qText = document.getElementById('qText');
+    if(!qText) return;
+    var qOptions = document.getElementById('qOptions'),
+        qFeedback = document.getElementById('qFeedback'),
+        fbTitle = document.getElementById('fbTitle'),
+        fbText = document.getElementById('fbText'),
+        qNext = document.getElementById('qNext'),
+        qIndexEl = document.getElementById('qIndex'),
+        qScoreEl = document.getElementById('qScore'),
+        qProgress = document.getElementById('qProgress'),
+        quizBody = document.getElementById('quizBody'),
+        quizResult = document.getElementById('quizResult'),
+        qrScore = document.getElementById('qrScore'),
+        qrTitle = document.getElementById('qrTitle'),
+        qrText = document.getElementById('qrText'),
+        qrRestart = document.getElementById('qrRestart'),
+        qrSave = document.getElementById('qrSave'),
+        badgeCanvas = document.getElementById('badgeCanvas');
+    var QS = [
+      {q:'煤的能量，最初来自哪里？', o:['地球内部的热能','远古植物固定的太阳能','地壳中的化学能','潮汐的动能'], a:1, e:'煤是远古植物遗体经过漫长地质作用形成的。植物通过光合作用把太阳能变成有机物，所以煤本质上是"被压缩的太阳能"。'},
+      {q:'1 千克标准煤完全燃烧，大约释放多少能量？', o:['3.6 兆焦','29.31 兆焦','100 兆焦','293 兆焦'], a:1, e:'1 千克标准煤的发热量定义为 29.31 兆焦，约等于 7000 千卡；而 1 度电的能量是 3.6 兆焦。'},
+      {q:'煤电转换中，损失最大的一环是？', o:['锅炉排烟','汽轮机后的冷凝排热','发电机损耗','输电线损'], a:1, e:'汽轮机做完功的低压蒸汽要在凝汽器里冷凝，大量热量被循环水带走，这是煤电效率上不去的主要原因。'},
+      {q:'2025 年，中国非化石能源消费比重达到？', o:['约 5%','约 10%','超过 20%','超过 50%'], a:2, e:'2025 年一次电力及其他能源占能源消费总量的 21.7%，非化石能源消费比重超过 20%，完成"十四五"目标。'},
+      {q:'下列电源中，全生命周期碳排放最低的是？', o:['煤电','天然气发电','光伏','风电'], a:3, e:'按 IPCC AR5 中位数，风电约 11 克、核电约 12 克、光伏约 48 克、煤电约 820 克二氧化碳当量/千瓦时。'},
+      {q:'2022 年全国电力平均二氧化碳排放因子约为？', o:['0.1 千克/度','0.5366 千克/度','1.2 千克/度','2.5 千克/度'], a:1, e:'生态环境部与国家统计局发布：2022 年全国电力平均二氧化碳排放因子为 0.5366 千克/千瓦时。'},
+      {q:'中国"双碳"目标的时间表是？', o:['2025 碳达峰、2050 碳中和','2030 碳达峰、2060 碳中和','2040 碳达峰、2070 碳中和','2060 碳达峰、2100 碳中和'], a:1, e:'2020 年 9 月，中国提出力争 2030 年前实现碳达峰、2060 年前实现碳中和。'}
+    ];
+    var idx = 0, score = 0, answered = false;
+    function render(){
+      answered = false;
+      var q = QS[idx];
+      qText.textContent = q.q;
+      qIndexEl.textContent = ('0' + (idx + 1)).slice(-2);
+      qScoreEl.textContent = score;
+      qProgress.style.width = (idx / QS.length * 100) + '%';
+      qFeedback.hidden = true;
+      quizBody.hidden = false;
+      quizResult.hidden = true;
+      qOptions.innerHTML = q.o.map(function(o, i){
+        return '<button class="opt" type="button" data-i="'+i+'"><span class="k">' + 'ABCD'[i] + '</span><span>'+o+'</span></button>';
+      }).join('');
+      Array.prototype.forEach.call(qOptions.children, function(btn){
+        btn.addEventListener('click', function(){ choose(+btn.getAttribute('data-i')); });
+      });
+    }
+    function choose(i){
+      if(answered) return;
+      answered = true;
+      var q = QS[idx];
+      var opts = Array.prototype.slice.call(qOptions.children);
+      opts.forEach(function(b, bi){ b.disabled = true; if(bi === q.a) b.classList.add('correct'); });
+      if(i === q.a){ score++; } else { opts[i].classList.add('wrong'); }
+      qScoreEl.textContent = score;
+      fbTitle.textContent = i === q.a ? '答对了' : '差一点，正确答案是 ' + 'ABCD'[q.a];
+      fbTitle.className = 'fb-title' + (i === q.a ? ' ok' : '');
+      fbText.textContent = q.e;
+      qFeedback.hidden = false;
+      qNext.textContent = idx === QS.length - 1 ? '查看成绩 →' : '下一题 →';
+      if(!reduce) qNext.focus({preventScroll:true});
+    }
+    qNext.addEventListener('click', function(){
+      idx++;
+      if(idx >= QS.length){ showResult(); } else { render(); }
+    });
+    function tier(s){
+      if(s === 7) return {t:'零碳先锋', d:'全对。你已经能从一块煤讲到一张电网——去第 06 章挑战能源局长吧。'};
+      if(s >= 5) return {t:'节能达人', d:'大部分问题都答对了。再翻翻第 03 章的能源结构图，你会更稳。'};
+      if(s >= 3) return {t:'能量学徒', d:'基础不错。建议从第 01、02 章重走一遍煤的旅程，再来挑战。'};
+      return {t:'能量新手', d:'没关系，这座展馆就是为第一次接触能源的人准备的。从头再看一遍吧。'};
+    }
+    function showResult(){
+      var t = tier(score);
+      quizBody.hidden = true;
+      quizResult.hidden = false;
+      qrScore.textContent = score;
+      qrTitle.textContent = t.t;
+      qrText.textContent = t.d;
+      qProgress.style.width = '100%';
+      qIndexEl.textContent = '完成';
+    }
+    qrRestart.addEventListener('click', function(){ idx = 0; score = 0; render(); });
+    qrSave.addEventListener('click', function(){
+      try{
+        drawBadge(score, tier(score).t);
+        var a = document.createElement('a');
+        a.download = '能量纪元-能量名片.png';
+        a.href = badgeCanvas.toDataURL('image/png');
+        a.click();
+        qrSave.textContent = '已保存 ✓';
+        setTimeout(function(){ qrSave.textContent = '保存能量名片'; }, 1800);
+      }catch(err){ qrSave.textContent = '保存失败，请截图'; }
+    });
+    function drawBadge(sc, title){
+      var c = badgeCanvas, x = c.getContext('2d');
+      var W = 1080, H = 1440;
+      var g = x.createLinearGradient(0,0,W,H);
+      g.addColorStop(0,'#0a0c09'); g.addColorStop(.55,'#10140e'); g.addColorStop(1,'#0d1510');
+      x.fillStyle = g; x.fillRect(0,0,W,H);
+      var rg = x.createRadialGradient(W*.5,H*.3,0,W*.5,H*.3,620);
+      rg.addColorStop(0,'rgba(255,122,51,.22)'); rg.addColorStop(1,'rgba(255,122,51,0)');
+      x.fillStyle = rg; x.fillRect(0,0,W,H);
+      var gg = x.createRadialGradient(W*.72,H*.86,0,W*.72,H*.86,520);
+      gg.addColorStop(0,'rgba(111,217,157,.14)'); gg.addColorStop(1,'rgba(111,217,157,0)');
+      x.fillStyle = gg; x.fillRect(0,0,W,H);
+      x.strokeStyle = 'rgba(231,180,90,.35)'; x.lineWidth = 2; x.strokeRect(56,56,W-112,H-112);
+      x.fillStyle = '#e7b45a'; x.font = '500 30px "Cascadia Code", Consolas, monospace';
+      x.fillText('能量纪元 · ENERGY EPOCH', 104, 170);
+      x.fillStyle = '#8e9585'; x.font = '400 26px "Microsoft YaHei", sans-serif';
+      x.fillText('首届"智核杯"AI 创作大赛 · AI 网站创作', 104, 220);
+      x.fillStyle = '#eef0e4'; x.font = '900 92px "Noto Serif SC", "SimSun", serif';
+      x.fillText('能量名片', 104, 390);
+      x.strokeStyle = 'rgba(238,240,228,.16)'; x.beginPath(); x.moveTo(104,440); x.lineTo(W-104,440); x.stroke();
+      x.fillStyle = '#e7b45a'; x.font = '600 54px "Noto Serif SC", "SimSun", serif';
+      x.fillText(title, 104, 550);
+      x.fillStyle = '#f3d9a4'; x.font = '900 250px "Noto Serif SC", "SimSun", serif';
+      var num = String(sc), numW = x.measureText(num).width;
+      x.fillText(num, 100, 830);
+      x.fillStyle = '#8e9585'; x.font = '400 40px "Cascadia Code", Consolas, monospace';
+      x.fillText('/ 7', 100 + numW + 24, 830);
+      x.fillStyle = '#c0c6b5'; x.font = '400 32px "Microsoft YaHei", sans-serif';
+      x.fillText('我答对了 ' + sc + ' / 7 道能源题', 104, 940);
+      x.fillStyle = '#6d7566'; x.font = '400 24px "Microsoft YaHei", sans-serif';
+      x.fillText('堂吉柯德 · 康健慧 · 中国矿业大学 · 2026.11', 104, 1010);
+      x.fillStyle = 'rgba(238,240,228,.5)'; x.font = '400 22px "Microsoft YaHei", sans-serif';
+      x.fillText('一块煤的碳中和之旅 · 能量纪元', 104, 1300);
+    }
+    render();
+  }
+
+  /* ---------- 08 创作档案弹窗 ---------- */
+  function initArchive(){
+    var modal = document.getElementById('infoModal');
+    if(!modal) return;
+    var body = document.getElementById('modalBody'),
+        title = document.getElementById('modalTitle'),
+        sub = document.getElementById('modalSub'),
+        close = document.getElementById('modalClose');
+    var LOGS = [
+      {tool:'DeepSeek Harness（AI 编程 Agent）+ 大模型', prompt:'我是中国矿业大学能源专业的大一学生，要参加 AI 网站创作大赛。帮我想三个能源主题的互动网站方向，每个方向说清楚给谁看、核心互动是什么。', out:'给出"能源转型科普馆 / 校园碳账户 / 专业学习助手"三个方向及结构建议。', edit:'选"一块煤的碳中和之旅"，砍掉学习助手方向；把受众定位为"非能源专业同学和评委"。'},
+      {tool:'大模型', prompt:'把章节压到 8 个，每章只留一个能动手的装置；不要做成 PPT 翻页，要像一座可以走进去的展馆。', out:'输出章节表：起源、转换、结构、碳账本、碳账户、能源局长、闯关、创作档案。', edit:'删掉两页纯文字和一个重复的饼图；把"能源局长"从静态图改成滑块推演。'},
+      {tool:'大模型 + 浏览器', prompt:'写煤电效率实验室：两个滑块（供电效率、目标电量），实时计算标准煤、二氧化碳、等效植树。按 2024 年 302.4 克标准煤/千瓦时、1 千克标准煤 29.31 兆焦。', out:'给出一版 JS 计算与界面代码，效率默认 40%。', edit:'核对公式，把默认效率改为 40.7%，煤耗换算改为 3600/(29.31×η)，并补上"效率提升到 48% 能省多少"的对比句。'},
+      {tool:'大模型', prompt:'用 1978、1990、2000、2010、2020、2025 六个节点的国家统计局数据，画中国能源消费结构堆叠面积图，支持 hover 看数值、点图例聚焦，深色背景。', out:'给出 SVG 绘制与交互代码，含平滑曲线。', edit:'核对各年份占比，去掉平滑曲线改为折线；标注"早期年份取整、2025 为初步核算"；删除会与标题重叠的图内注释。'},
+      {tool:'大模型 + 人工审阅', prompt:'检查 390px 手机宽度：有没有横向溢出、按钮能不能点、图表文字是否重叠、对比度是否够。', out:'列出 6 处问题与修复建议。', edit:'逐条在浏览器里复测；把右侧章节点改成只显示圆点，移动端隐藏导轨，重新排版时间轴与表格。'},
+      {tool:'人工（我）', prompt:'把整站视觉从"紫蓝科技风"改掉：不要毛玻璃、不要发光边框、不要渐变大标题。要像一本印刷的能源图鉴。', out:'AI 给出暖橙 + 墨绿 + 颗粒质感的方案与配色变量。', edit:'保留纸张颗粒和细线展签，去掉大部分 glow；标题采用宋体，正文用无衬线；最终截图逐屏确认。'},
+      {tool:'大模型', prompt:'我的队名是「堂吉柯德」，能不能让它不只是一个署名？想把"一个人向风车冲锋"写进能源主题，但不要硬贴玩梗。', out:'提出"风车＝风机＝答案"的双关，并建议加一段序章与可交互的风机实验。', edit:'确定"长矛"意象；加入作者卡（康健慧）；手写风速-功率模型；把停机保护写成"勇气也要有边界"。'},
+      {tool:'大模型', prompt:'给作品一个情感落点：2060 年碳中和实现时，读者能带走什么？不要太说教，要能分享。', out:'建议做"写给 2060 年的我"碳中和契约：三个承诺、签名、生成图片。', edit:'限定 3 个承诺；写死"不上传不收集"；契约抬头写作者姓名；日期固定为 2026.11.23；接入一键演示。'},
+      {tool:'Wikimedia Commons + 大模型 + Pillow', prompt:'给"煤 → 电 → 网 → 风"加一个真实照片段落，要求许可可查、可署名、不要版权风险，图片要能融入深色网页。', out:'给出 Commons API 的 CC0/CC BY 筛选方案，建议四张现场照片与一张 CC0 风电场背景。', edit:'逐张核对作者/许可/原始页面；裁切 3:2、降饱和 0.84、压缩到 36–114KB；图片卡、图片版权弹窗与《图片来源.md》三处署名。'},
+      {tool:'大模型 + 手写 CSS 3D / Canvas', prompt:'想让照片随滚动围成一个环，光标移动时有轻微粒子拖尾；不要影响阅读，手机上不要出现拖尾，低动效用户要有静态兜底。', out:'建议 sticky + 190vh 滚动区间驱动 rotateY，六张卡片围成环；粒子按移动距离发射、设上限并按透明度衰减。', edit:'把自动旋转改成纯滚动驱动；去掉过亮光晕；粒子限制 70 个、6px 阈值；pointer:coarse/reduced-motion 关闭；加圆点跳转与 live 文本。'},
+      {tool:'大模型 + 手写 SVG/CSS', prompt:'蚀刻人物虽然更精致，但仍然抢戏、影响原本版面；能不能不放人物，用更抽象的方式表达“向风车冲锋”？', out:'建议用一条从画面左下指向风机的长矛线，配“长矛 / LANCE”标签，让标题与文案承担叙事，现代风机保持主角。', edit:'删掉人物蚀刻及版权条目；手写 SVG 金色弧线、圆点矛尖和起点光点；线宽 1.2px、渐变微光；移动端自然缩放，站点减重约 190KB。'},
+      {tool:'大模型 + 手写 CSS 3D', prompt:'环形的平面太平，想斜一点、更有高级感；滚动视差别只作用在卡片上，最好落在背景里。', out:'建议把环整体 rotateX 压成倾斜转盘，并在背景叠三层：模糊照片、虚线轨道、巨型 ORBIT，各自以不同速度移动。', edit:'最终定为 rotateX(-14deg) + rotateZ(-3deg)；背景照片 -120/+160px、轨道 ±34°/24°、文字 -70px；移动端降低幅度，reduced-motion 保持静止。'},
+      {tool:'大模型 + 手写 SVG/CSS', prompt:'想让页面更像一个完整的大工程：进入动画、更多真实图片、页尾有持续的动画；但不要变成堆特效。', out:'建议做 1.9 秒可跳过的开场、2 个全宽影像间奏、8 图影像档案 + 灯箱、页尾风车与数据跑马灯。', edit:'开场控制在 1.9 秒且可跳过；新增太阳/运煤/水坝 3 张 CC 图；档案支持键盘与灯箱；页尾 3 台风机 + 滚动数据；reduced-motion 全部暂停。'},
+      {tool:'大模型 + 手写 CSS', prompt:'页边缘偶尔有乱码一样的细线；字体出现时可以加一点动效，但不要每段都用同一种。', out:'定位到固定颗粒层 mix-blend-mode:overlay 的边缘合成伪影；建议去掉颗粒，文字用少量不同的 reveal（遮罩/上浮/字距/模糊）。', edit:'删除固定颗粒层；顶部进度线改纯琥珀；隐藏原生滚动条；只对序章、01、04、档案、影像间奏、尾声做四种不同文字浮现；加 IO + scroll 兜底与 reduced-motion 静止版。'},
+      {tool:'Three.js + GSAP + esbuild + 自定义 GLSL', prompt:'首屏煤块还像一张插图，想升级成真正可旋转、能看出体积与切面的 3D 标本；WebGL 失败时不能白屏，仍要离线单文件。', out:'用 Three.js 生成不规则煤体 + 程序化裂隙着色器，GSAP 做入场时间轴；拖拽/键盘旋转，SVG 兜底。', edit:'esbuild 把 Three.js/GSAP 打成 616KB 内联 bundle；把裂隙从熔岩感调成细橙裂缝；DPR 上限、离屏暂停、reduced-motion 静止、?no3d=1 兜底。'},
+      {tool:'Three.js + Canvas 2D', prompt:'想要真正 3D 与 2D 结合的粒子，而不是两层各飘各的；希望粒子从煤体里出来，落到屏幕空间里继续运动。', out:'把 Three.js 的煤尘投影到相机屏幕坐标，再用 2D Canvas 画光斑、连线和拖尾；同一批粒子有两种渲染。', edit:'每帧投影 3D 尘点，2D 层画金色/绿色光斑和稀疏连线；点击 3D 煤块时同时触发 2D 粒子爆闪；离屏暂停，reduced-motion 关闭。'}
+    ];
+    var IMAGES = [
+      ['煤：把煤层从地表剥离','Peabody Energy, Inc.','CC BY 3.0','https://creativecommons.org/licenses/by/3.0/','https://commons.wikimedia.org/wiki/File:Coal_Haul_Truck_at_North_Antelope_Rochelle.png','北羚羊罗谢尔露天煤矿，怀俄明州；裁切、降饱和、压缩。'],
+      ['电：夜里的电厂','Tony Webster','CC BY 2.0','https://creativecommons.org/licenses/by/2.0/','https://commons.wikimedia.org/wiki/File:Platte_Generating_Station_at_Night_-_Coal_Fired_Power_Plant_in_Nebraska_(52894555609).jpg','普拉特发电站，内布拉斯加州；裁切、降饱和、压缩。'],
+      ['网：把电送进城市','Kkiefuik','CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','https://commons.wikimedia.org/wiki/File:Transmission_Lines_at_Sunset.jpg','日落时分的输电铁塔；裁切、降饱和、压缩。'],
+      ['风：另一种答案','Levi Clancy','CC0','https://creativecommons.org/publicdomain/zero/1.0/','https://commons.wikimedia.org/wiki/File:Views_of_windmills_and_pasture_land_at_sunset_at_Altamont_Pass_Wind_Farm_01.jpg','阿尔塔蒙特山口，加利福尼亚州；裁切、降饱和、压缩。'],
+      ['尾声背景：风电场','Always dreamin','CC0','https://creativecommons.org/publicdomain/zero/1.0/','https://commons.wikimedia.org/wiki/File:Wind_farm_at_sunset.jpg','用于尾声背景；裁切、压暗、压缩。'],
+      ['光：太阳的另一种写法','AllTheUsernamesAreInUse','CC0','https://creativecommons.org/publicdomain/zero/1.0/','https://commons.wikimedia.org/wiki/File:Mead,_Nebraska_solar_farm_aerial_2026.jpg','内布拉斯加州太阳能农场航拍；裁切、降饱和、压缩。'],
+      ['运：煤的下一站','Tony Webster','CC BY 2.0','https://creativecommons.org/licenses/by/2.0/','https://commons.wikimedia.org/wiki/File:Coal_Trains_in_Central_Wyoming.jpg','怀俄明州运煤列车；裁切、降饱和、压缩。'],
+      ['水：另一种调度','Le Grand Portage / Rehman','CC BY 2.0','https://creativecommons.org/licenses/by/2.0/','https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg','三峡大坝；裁切、降饱和、压缩。']
+    ];
+    var SOURCES = [
+      ['国家统计局《中华人民共和国 2025 年国民经济和社会发展统计公报》','2025 年能源消费总量 61.7 亿吨标准煤；煤炭占 51.4%、石油 18.2%、天然气 8.7%、一次电力及其他 21.7%。','https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html'],
+      ['国家统计局历年能源消费构成','1978、1990、2000、2010、2020 年各类能源占比；早期年份取整。','https://www.stats.gov.cn/'],
+      ['中国电力企业联合会','2024 年全国 6000 千瓦及以上火电厂供电标准煤耗 302.4 克/千瓦时，净效率约 40.7%。','https://www.cec.org.cn/'],
+      ['生态环境部、国家统计局《关于发布 2022 年电力二氧化碳排放因子的公告》','2022 年全国电力平均二氧化碳排放因子 0.5366 千克/千瓦时。','https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202412/t20241226_1099413.html'],
+      ['IPCC 第五次评估报告（AR5, 2014）','全生命周期碳排放中位数：煤电 820、天然气 490、光伏 48、水电 24、核电 12、风电 11 克 CO₂e/千瓦时。','https://www.ipcc.ch/report/ar5/wg3/'],
+      ['风机功率模型（科普示意）','8 MW 风机、叶轮直径 160 m、Cp 0.45、空气密度 1.225；P = 0.5ρAv³Cp；切入 3 m/s、切出 25 m/s；年利用 2,500 小时约发电 2,000 万度。','https://www.irena.org/']
+    ];
+    function open(mode){
+      if(mode === 'log'){
+        title.textContent = 'PROMPT LOG'; sub.textContent = '/ 创作过程档案';
+        body.innerHTML = LOGS.map(function(l, i){
+          return '<article class="log-entry"><div class="no">ENTRY ' + ('0'+(i+1)).slice(-2) + '</div><dl>' +
+            '<dt>使用工具</dt><dd>' + l.tool + '</dd>' +
+            '<dt>我的 Prompt</dt><dd>' + l.prompt + '</dd>' +
+            '<dt>AI 返回结果</dt><dd>' + l.out + '</dd>' +
+            '<dt>我做的人工改动</dt><dd>' + l.edit + '</dd>' +
+            '</dl></article>';
+        }).join('') + '<div class="modal__sub"><h4>说明</h4><ul><li>以上为节选日志，完整版包含每次迭代的截图与版本差异，随提交材料一并附上。</li><li>AI 生成内容均经过人工核对与改写；数据错误由作者负责。</li></ul></div>';
+      } else if(mode === 'images'){
+        title.textContent = 'IMAGE CREDITS'; sub.textContent = '/ 图片版权与来源';
+        body.innerHTML = '<div class="modal__sub" style="margin-top:0;padding-top:0;border-top:0"><h4>Wikimedia Commons</h4><ul>' +
+          IMAGES.map(function(im){
+            return '<li><b>' + im[0] + '</b> · ' + im[1] + ' · <a href="' + im[3] + '" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid var(--line)">' + im[2] + '</a> · <a href="' + im[4] + '" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid var(--line)">原始文件</a><br><span style="color:var(--muted-2);font-size:10.5px">' + im[5] + '</span></li>';
+          }).join('') +
+          '</ul></div><div class="modal__sub"><h4>说明</h4><ul><li>照片经裁切、降饱和与压缩后以 base64 内嵌进单文件网页；未改变画面内容，未移除任何署名信息。</li><li>CC BY 图片要求署名与许可标识；本页图注、本弹窗与《图片来源.md》三处均保留作者与许可链接。</li></ul></div>';
+      } else {
+        title.textContent = 'DATA SOURCES'; sub.textContent = '/ 数据与口径';
+        body.innerHTML = '<div class="modal__sub" style="margin-top:0;padding-top:0;border-top:0"><h4>主要来源</h4><ul>' +
+          SOURCES.map(function(s){ return '<li><b>' + s[0] + '：</b>' + s[1] + ' <a href="' + s[2] + '" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid var(--line)">打开来源</a></li>'; }).join('') +
+          '</ul></div><div class="modal__sub"><h4>口径说明</h4><ul><li>“一度电”指 1 千瓦时；煤耗与排放均为公开统计口径的近似值，用于科普比较。</li><li>全生命周期碳强度采用 IPCC AR5 中位数，不同研究差异较大；中国火电实际排放约 823 克/千瓦时（2024）。</li><li>植树换算按每棵树每年吸收 18.3 千克二氧化碳估算，仅用于直观比较。</li></ul></div>';
+      }
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      close.focus();
+    }
+    function closeModal(){
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+    document.getElementById('logBtn').addEventListener('click', function(){ open('log'); });
+    document.getElementById('sourceBtn').addEventListener('click', function(){ open('source'); });
+    var imgBtn = document.getElementById('imageCreditsBtn');
+    if(imgBtn) imgBtn.addEventListener('click', function(){ open('images'); });
+    close.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeModal(); });
+  }
+
+  /* ---------- AI 助手 ---------- */
+  function initChat(){
+    var widget = document.getElementById('chatWidget'); if(!widget) return;
+    var fab = document.getElementById('chatFab'), panel = document.getElementById('chatPanel'),
+        log = document.getElementById('chatLog'), form = document.getElementById('chatForm'),
+        input = document.getElementById('chatInput'), close = document.getElementById('chatClose'),
+        suggest = document.getElementById('chatSuggest');
+    var KB = [
+      {k:['效率','煤耗','供电','超超临界','度电耗煤'], a:'2024 年中国 6000 千瓦及以上火电厂供电标准煤耗是 302.4 克/千瓦时，净效率大约 40.7%；超超临界机组可以做到 48% 左右。换算下来，1 千克标准煤大约能发 3.3 度电。第 02 章的实验室可以自己拖滑块算。'},
+      {k:['一度电','排放因子','每度电','碳排放','多少碳'], a:'2022 年全国电力平均二氧化碳排放因子是 0.5366 千克/千瓦时；如果这度电来自煤电，全生命周期约 820 克。第 04 章"一度电的账本"把六种电源放在同一把尺子上比过了。'},
+      {k:['双碳','碳中和','碳达峰','2060','2030'], a:'中国提出：2030 年前实现碳达峰、2060 年前实现碳中和。2025 年一次电力及其他能源已占能源消费总量的 21.7%，非化石能源比重超过 20%。'},
+      {k:['非化石','新能源','风光','风电','光伏','太阳能'], a:'2025 年中国一次电力及其他能源占能源消费总量 21.7%。全生命周期碳排放强度：风电约 11 克、光伏约 48 克、煤电约 820 克 CO₂e/千瓦时——相差几十倍。'},
+      {k:['煤','形成','石炭纪','泥炭','褐煤'], a:'煤是远古植物遗体在缺氧环境下，经地温、地压和漫长时间形成的。泥炭 → 褐煤 → 烟煤 → 无烟煤，碳含量从约 55% 升到 95%。第 01 章可以拖动"时间压缩器"看这个过程。'},
+      {k:['碳账户','省电','宿舍','节能','空调','电费'], a:'在第 05 章把空调调到 26°C、拔掉待机电源、换 LED、自然晾干，一般能省下宿舍用电的 10%–20%。按每月 240 度估算，一年大约省 600 度电、320 千克二氧化碳。'},
+      {k:['能源局长','配方','稳定性','储能','核电','通关'], a:'去第 06 章试一次。经验是：煤电压到 10% 以下，碳强度才容易低于 50 克；风光多了要靠核电、水电或储能兜住稳定性。三个指标同时达标才算通关。'},
+      {k:['为什么','创作','过程','prompt','日志','怎么做的'], a:'这个页面由人和 AI 协作完成：AI 负责草稿、代码和数据可视化，人负责选题、核对数据与删减交互。第 08 章有版本记录，弹窗里是节选的 Prompt 日志。'},
+      {k:['数据','来源','统计','可信','准确'], a:'主要数据来自国家统计局 2025 年统计公报、中电联、生态环境部 2022 年电力排放因子，以及 IPCC AR5 全生命周期排放中位数。第 08 章"查看数据来源"有可点击的链接。'},
+      {k:['植树','树','等效'], a:'本页按每棵树每年吸收约 18.3 千克二氧化碳做直观换算。这是用于科普比较的估算值，不是精确核算。'},
+      {k:['你好','hi','在吗','嗨','hello'], a:'你好，我是碳小智。试试问我"煤电效率有多高"，或者"能源局长怎么通关"。'},
+      {k:['谢谢','感谢'], a:'不客气。如果对能源转型有兴趣，欢迎去翻一翻国家统计局的能源统计年鉴，那里有更完整的数据。'},
+      {k:['堂吉柯德','风车','冲锋','队名','骑士'], a:'「堂吉柯德」是我的队名。四百年前，堂吉柯德把风车当成巨人；今天，风车成了能源转型的答案——序章里可以拖动风速，看它把风变成电。'},
+      {k:['契约','2060','尾声','承诺','未来','签名'], a:'尾声「写给 2060 年的我」可以签一份碳中和契约：选 3 个承诺、写下名字，生成一张图片保存。2060 年，你 56 岁。'},
+      {k:['照片','图片','现场','摄影','煤电风'], a:'“现场”章节用了四张真实照片：Peabody 的矿卡、内布拉斯加的燃煤电站、落日下的输电铁塔、阿尔塔蒙特山口的风机。它们都来自 Wikimedia Commons，作者与许可见图片版权弹窗。'},
+      {k:['环形','旋转','视差','特效','光标','粒子'], a:'“环形影像”用滚动驱动 3D 环旋转，六张卡片（五张照片 + 一句宣言）会绕着你转；桌面端还有轻量光标粒子拖尾。触摸设备与 reduced-motion 下自动降级/关闭，不影响阅读。'},
+      {k:['你是谁','介绍','网站','作品','这个页面'], a:'我是"能量纪元"的 AI 讲解员。这个网站从一块煤的旅程讲到一场向风车的冲锋：煤的诞生、煤电转换、中国能源结构、度电碳账本、个人节能、2050 电力配方，以及写给 2060 年的契约。'}
+    ];
+    var typing = false;
+    function open(){ panel.hidden = false; fab.setAttribute('aria-expanded','true'); input.focus(); }
+    function shut(){ panel.hidden = true; fab.setAttribute('aria-expanded','false'); }
+    function add(text, who){
+      var d = document.createElement('div');
+      d.className = 'msg msg--' + who;
+      d.textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+    function answer(q){
+      var s = String(q).toLowerCase();
+      var best = null, bestScore = 0;
+      KB.forEach(function(item){
+        var sc = 0;
+        item.k.forEach(function(k){ if(s.indexOf(String(k).toLowerCase()) > -1) sc++; });
+        if(sc > bestScore){ bestScore = sc; best = item; }
+      });
+      if(!best || bestScore === 0){
+        return '这个问题我还没学会。可以问我：煤电效率、一度电的碳排放、双碳时间表、我的碳账户，或者"能源局长怎么通关"。';
+      }
+      return best.a;
+    }
+    function submit(q){
+      q = String(q || '').trim().slice(0, 120);
+      if(!q || typing) return;
+      add(q, 'user');
+      input.value = '';
+      typing = true;
+      var t = document.createElement('div');
+      t.className = 'msg msg--bot msg--typing';
+      t.innerHTML = '<span></span><span></span><span></span>';
+      log.appendChild(t);
+      log.scrollTop = log.scrollHeight;
+      setTimeout(function(){
+        if(t.parentNode) t.parentNode.removeChild(t);
+        add(answer(q), 'bot');
+        typing = false;
+      }, 480 + Math.random() * 420);
+    }
+    fab.addEventListener('click', function(){ panel.hidden ? open() : shut(); });
+    close.addEventListener('click', shut);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !panel.hidden) shut(); });
+    form.addEventListener('submit', function(e){ e.preventDefault(); submit(input.value); });
+    suggest.addEventListener('click', function(e){
+      var b = e.target.closest('button');
+      if(b) submit(b.textContent.trim());
+    });
+  }
+
+  /* ---------- 演示模式 ---------- */
+  function initDemo(){
+    var btn = document.getElementById('demoBtn'); if(!btn) return;
+    var bar = document.getElementById('demoBar'), text = document.getElementById('demoText'),
+        tag = document.getElementById('demoTag'), stop = document.getElementById('demoStop');
+    var running = false, timer = null, idx = 0;
+    var steps = [
+      {id:'home', cap:'序 · 能量纪元：一块煤的碳中和之旅', wait:3800},
+      {id:'prologue', cap:'序章 · 向风车冲锋：堂吉柯德把风车当成答案', wait:8500, act:function(){ animRange(document.getElementById('windRange'), 5, 13, 3000); }},
+      {id:'ch1', cap:'01 · 黑色太阳：拖动时间压缩器，看森林如何变成煤', wait:6800, act:function(){ animRange(document.getElementById('morphRange'), 0, 100, 3200); }},
+      {id:'ch2', cap:'02 · 能量变形记：把供电效率从 40.7% 推到 48%', wait:7200, act:function(){ animRange(document.getElementById('effRange'), 40.7, 48, 2600); }},
+      {id:'ch3', cap:'03 · 绿色的比例：煤炭占比从 70.7% 一路降到 51.4%', wait:6500},
+      {id:'fieldnotes', cap:'现场 · 四张照片，一条能量链：煤 → 电 → 网 → 风', wait:7000},
+      {id:'orbit', cap:'环形影像 · 让五张照片绕着你转', wait:9000, act:function(){
+        var el = document.getElementById('orbit');
+        if(!el) return;
+        var top = el.getBoundingClientRect().top + window.scrollY;
+        var total = el.offsetHeight - window.innerHeight;
+        animScrollTo(top + total * 0.68, 5000);
+      }},
+      {id:'ch4', cap:'04 · 一度电的账本：同样一度电，排放能差几十倍', wait:6500},
+      {id:'ch5', cap:'05 · 我的碳账户：一个宿舍一年能省下多少电', wait:6800, act:function(){ animRange(document.getElementById('dormKwh'), 240, 420, 2200); }},
+      {id:'ch6', cap:'06 · 当一天能源局长：试着配出一张零碳、稳定、不贵的配方', wait:10000, act:function(){ demoGame(); }},
+      {id:'ch7', cap:'07 · 七个问题：用七道题检验这趟旅程', wait:6000},
+      {id:'ch8', cap:'08 · 人与 AI 的协作现场：从 v0.1 到 v1.0 的全部痕迹', wait:5500},
+      {id:'gallery', cap:'档案 · 八张照片，一条完整的能量链', wait:6000},
+      {id:'epilogue', cap:'尾声 · 写给 2060 年的我：签下这份碳中和契约', wait:9500, act:function(){ demoPledge(); }}
+    ];
+    function ease(k){ return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+    function animRange(el, from, to, dur){
+      if(!el) return;
+      var t0 = performance.now();
+      function frame(t){
+        var k = Math.min(1, (t - t0) / dur), v = from + (to - from) * ease(k);
+        el.value = v;
+        el.dispatchEvent(new Event('input', {bubbles:true}));
+        if(k < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    function animScrollTo(y, dur){
+      var from = window.scrollY, t0 = performance.now();
+      function frame(t){
+        var k = Math.min(1, (t - t0) / dur);
+        window.scrollTo(0, from + (y - from) * ease(k));
+        if(k < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    function setChecked(id, val){
+      var el = document.getElementById(id);
+      if(el && el.checked !== val){ el.checked = val; el.dispatchEvent(new Event('change', {bubbles:true})); }
+    }
+    function demoGame(){
+      animRange(document.getElementById('gCoal'), 58, 2, 3000);
+      animRange(document.getElementById('gGas'), 5, 0, 3000);
+      animRange(document.getElementById('gHydro'), 15, 26, 3000);
+      animRange(document.getElementById('gWind'), 10, 30, 3000);
+      animRange(document.getElementById('gSolar'), 7, 18, 3000);
+      animRange(document.getElementById('gNuclear'), 5, 24, 3000);
+      setTimeout(function(){ setChecked('gameStorage', true); }, 3400);
+    }
+    function demoPledge(){
+      var chips = Array.prototype.slice.call(document.querySelectorAll('#pledgeChips button.on'));
+      setTimeout(function(){
+        var b = document.getElementById('pledgeMake');
+        if(b) b.click();
+      }, 1500);
+    }
+    function start(){
+      running = true; idx = 0;
+      bar.hidden = false;
+      document.body.classList.add('demo-on');
+      btn.innerHTML = '停止演示<span class="btn__arrow">■</span>';
+      step();
+    }
+    function stopDemo(){
+      running = false;
+      if(timer) clearTimeout(timer);
+      bar.hidden = true;
+      document.body.classList.remove('demo-on');
+      btn.innerHTML = '一键演示<span class="btn__arrow">▶</span>';
+    }
+    function finish(){
+      tag.textContent = 'DEMO COMPLETE';
+      text.textContent = '演示结束。序章、八个章节、现场、环形影像、影像档案和尾声都可以自己动手试，尤其推荐第 06 章和尾声。';
+      setTimeout(stopDemo, 3000);
+    }
+    function step(){
+      if(!running) return;
+      if(idx >= steps.length){ finish(); return; }
+      var s = steps[idx];
+      tag.textContent = 'DEMO ' + ('0' + (idx + 1)).slice(-2) + ' / ' + ('0' + steps.length).slice(-2);
+      text.textContent = s.cap;
+      var el = document.getElementById(s.id);
+      if(el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+      if(s.act) setTimeout(s.act, 900);
+      timer = setTimeout(function(){ idx++; step(); }, s.wait);
+    }
+    btn.addEventListener('click', function(){ if(running) stopDemo(); else start(); });
+    stop.addEventListener('click', stopDemo);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && running) stopDemo(); });
+  }
+
+  /* ---------- 序章 风车 ---------- */
+  function initWind(){
+    var range = document.getElementById('windRange'); if(!range) return;
+    var lab = document.getElementById('windLab');
+    var out = document.getElementById('windSpeedOut'),
+        speedTxt = document.getElementById('windSpeedTxt'),
+        powerEl = document.getElementById('windPower'),
+        kwhEl = document.getElementById('windKwh'),
+        co2El = document.getElementById('windCo2'),
+        blade = document.getElementById('bladeGroup');
+    var cv = document.getElementById('windField');
+    var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+    var w = 0, h = 0, dpr = 1, streaks = [], raf = 0, running = true, windFactor = 0.3;
+
+    function resize(){
+      if(!cv) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+      if(ctx) ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function makeStreaks(){
+      streaks = [];
+      for(var i=0;i<26;i++){
+        streaks.push({
+          x: Math.random()*w, y: Math.random()*h*0.9,
+          len: 10 + Math.random()*50, sp: 0.3 + Math.random()*0.9,
+          a: 0.05 + Math.random()*0.16
+        });
+      }
+    }
+    function drawStatic(){
+      if(!ctx) return;
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<streaks.length;i++){
+        var s = streaks[i];
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(231,180,90,' + s.a + ')';
+        ctx.lineWidth = 1;
+        ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + s.len, s.y); ctx.stroke();
+      }
+    }
+    function draw(){
+      if(!running || !ctx) return;
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<streaks.length;i++){
+        var s = streaks[i];
+        s.x += s.sp * (0.5 + windFactor*7);
+        if(s.x > w + s.len){ s.x = -s.len; s.y = Math.random()*h*0.9; }
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(231,180,90,' + s.a + ')';
+        ctx.lineWidth = 1;
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x + s.len*(0.55 + windFactor), s.y);
+        ctx.stroke();
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    function update(){
+      var v = +range.value;
+      var p = (v < 3 || v > 25) ? 0 : Math.min(8, 0.5*1.225*Math.PI*80*80*Math.pow(v,3)*0.45/1e6);
+      var kwh = p * 1000 / 60;
+      var co2 = kwh * 0.82;
+      out.textContent = v.toFixed(1) + ' m/s';
+      speedTxt.textContent = v.toFixed(1);
+      powerEl.innerHTML = p.toFixed(2) + '<small>MW</small>';
+      kwhEl.innerHTML = Math.round(kwh) + '<small>度</small>';
+      co2El.innerHTML = Math.round(co2) + '<small>kg</small>';
+      var spin = p <= 0 ? 0 : Math.max(2.4, 18 - v*0.55);
+      if(blade){
+        if(spin){ blade.style.animationDuration = spin.toFixed(2) + 's'; blade.style.animationPlayState = 'running'; }
+        else { blade.style.animationPlayState = 'paused'; }
+      }
+      if(lab) lab.classList.toggle('wind-storm', v > 25);
+      range.style.setProperty('--p', ((v-2)/24*100) + '%');
+      windFactor = Math.max(0, Math.min(1.6, (v-2)/16));
+      if(reduce && ctx) drawStatic();
+    }
+    if(cv && ctx){
+      resize(); makeStreaks();
+      if(reduce){ drawStatic(); } else { raf = requestAnimationFrame(draw); }
+      window.addEventListener('resize', function(){ resize(); makeStreaks(); if(reduce) drawStatic(); });
+      if('IntersectionObserver' in window && lab){
+        new IntersectionObserver(function(en){
+          running = en[0].isIntersecting;
+          if(running && !reduce){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+        }, {threshold:0.05}).observe(lab);
+      }
+    }
+    range.addEventListener('input', update);
+    update();
+  }
+
+  /* ---------- 尾声 碳中和契约 ---------- */
+  function initPledge(){
+    var name = document.getElementById('pledgeName'); if(!name) return;
+    var chips = document.getElementById('pledgeChips');
+    var buttons = Array.prototype.slice.call(chips.querySelectorAll('button'));
+    var count = document.getElementById('pledgeCount');
+    var card = document.getElementById('contractCard');
+    var canvas = document.getElementById('contractCanvas');
+    var download = document.getElementById('pledgeDownload');
+    var make = document.getElementById('pledgeMake');
+    var contractName = document.getElementById('contractName');
+    var list = document.getElementById('contractList');
+    var max = 3;
+    function selected(){ return buttons.filter(function(b){ return b.classList.contains('on'); }); }
+    function render(){
+      var nm = name.value.trim() || '一位骑士';
+      contractName.textContent = nm;
+      var sel = selected();
+      list.innerHTML = sel.length ? sel.map(function(b){ return '<li>' + b.textContent.trim() + '</li>'; }).join('') : '<li>（待选择承诺）</li>';
+      count.textContent = '（已选 ' + sel.length + ' / ' + max + '）';
+    }
+    function draw(){
+      var x = canvas.getContext('2d'); if(!x) return;
+      var W = 1080, H = 1440, nm = name.value.trim() || '一位骑士';
+      var g = x.createLinearGradient(0,0,W,H);
+      g.addColorStop(0,'#0a0c09'); g.addColorStop(.55,'#10140e'); g.addColorStop(1,'#0d1510');
+      x.fillStyle = g; x.fillRect(0,0,W,H);
+      var rg = x.createRadialGradient(W*.5,H*.24,0,W*.5,H*.24,640);
+      rg.addColorStop(0,'rgba(231,180,90,.18)'); rg.addColorStop(1,'rgba(231,180,90,0)');
+      x.fillStyle = rg; x.fillRect(0,0,W,H);
+      x.strokeStyle = 'rgba(231,180,90,.4)'; x.lineWidth = 2; x.strokeRect(56,56,W-112,H-112);
+      x.strokeStyle = 'rgba(231,180,90,.14)'; x.lineWidth = 1; x.strokeRect(76,76,W-152,H-152);
+      x.fillStyle = '#e7b45a'; x.font = '500 28px "Cascadia Code", Consolas, monospace';
+      x.fillText('碳中和契约 · CARBON NEUTRALITY PLEDGE', 112, 170);
+      x.fillStyle = '#8e9585'; x.font = '400 23px "Microsoft YaHei", sans-serif';
+      x.fillText('《能量纪元》尾声 · 堂吉柯德 · 康健慧', 112, 220);
+      x.fillStyle = '#eef0e4'; x.font = '900 78px "Noto Serif SC","SimSun",serif';
+      x.fillText('写给 2060 年的我', 112, 370);
+      x.fillStyle = '#8e9585'; x.font = '400 26px "Microsoft YaHei", sans-serif';
+      x.fillText('签约人', 112, 488);
+      x.fillStyle = '#f3d9a4'; x.font = '600 54px "Noto Serif SC","SimSun",serif';
+      x.fillText(nm, 236, 492);
+      x.strokeStyle = 'rgba(238,240,228,.16)'; x.beginPath(); x.moveTo(112,548); x.lineTo(W-112,548); x.stroke();
+      x.fillStyle = '#c0c6b5'; x.font = '400 30px "Microsoft YaHei", sans-serif';
+      x.fillText('我承诺，在 2060 年到来之前：', 112, 640);
+      var y = 738;
+      selected().forEach(function(b,i){
+        x.fillStyle = '#e7b45a'; x.font = '400 26px "Cascadia Code", Consolas, monospace'; x.fillText('0' + (i+1), 112, y);
+        x.fillStyle = '#eef0e4'; x.font = '600 36px "Noto Serif SC","SimSun",serif'; x.fillText(b.textContent.trim(), 180, y);
+        y += 88;
+      });
+      x.fillStyle = '#8e9585'; x.font = '400 25px "Microsoft YaHei", sans-serif';
+      x.fillText('2026.11.23 · 中国矿业大学 · 能源科学与工程', 112, 1170);
+      x.fillText('一个人的冲锋，也算数。', 112, 1222);
+      x.save(); x.translate(W-250, 1100); x.rotate(-0.12);
+      x.strokeStyle = 'rgba(231,180,90,.55)'; x.lineWidth = 3; x.beginPath(); x.arc(0,0,96,0,Math.PI*2); x.stroke();
+      x.fillStyle = '#e7b45a'; x.font = '600 30px "Noto Serif SC","SimSun",serif'; x.textAlign = 'center'; x.fillText('堂吉柯德', 0, -4);
+      x.fillStyle = '#8e9585'; x.font = '400 16px "Cascadia Code", Consolas, monospace'; x.fillText('ENERGY EPOCH', 0, 32);
+      x.restore(); x.textAlign = 'left';
+      x.fillStyle = 'rgba(238,240,228,.4)'; x.font = '400 21px "Cascadia Code", Consolas, monospace';
+      x.fillText('能量纪元 · 一块煤的碳中和之旅', 112, 1340);
+    }
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        if(b.classList.contains('on')){ b.classList.remove('on'); }
+        else {
+          if(selected().length >= max) return;
+          b.classList.add('on');
+        }
+        b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+        render();
+      });
+    });
+    name.addEventListener('input', render);
+    make.addEventListener('click', function(){
+      render(); draw();
+      download.hidden = false;
+      card.classList.remove('signed'); void card.offsetWidth; card.classList.add('signed');
+      card.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+    });
+    download.addEventListener('click', function(){
+      try{
+        var a = document.createElement('a');
+        a.download = '能量纪元-碳中和契约.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        download.textContent = '已保存 ✓';
+        setTimeout(function(){ download.textContent = '保存契约图片'; }, 1800);
+      }catch(err){ download.textContent = '保存失败，请截图'; }
+    });
+    render();
+  }
+
+  /* ---------- 环形影像 滚动视差 ---------- */
+  function initOrbit(){
+    var sec = document.getElementById('orbit'); if(!sec) return;
+    var ring = document.getElementById('orbitRing');
+    var bar = document.getElementById('orbitBar');
+    var dots = document.getElementById('orbitDots');
+    var idxEl = document.getElementById('orbitIndex');
+    var nameEl = document.getElementById('orbitName');
+    var descEl = document.getElementById('orbitDesc');
+    var cards = Array.prototype.slice.call(ring.querySelectorAll('.orbit-card'));
+    var N = cards.length;
+    var data = cards.map(function(c){
+      return {name:c.getAttribute('data-name') || '', desc:c.getAttribute('data-desc') || ''};
+    });
+    var buttons = [], current = -1, ticking = false;
+
+    for(var i=0;i<N;i++){
+      (function(i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', '转到：' + data[i].name);
+        b.addEventListener('click', function(){
+          var targetRot = ((N - i) % N) * 60;
+          var p = targetRot / 360;
+          var top = sec.getBoundingClientRect().top + window.scrollY;
+          var total = sec.offsetHeight - window.innerHeight;
+          window.scrollTo({top: top + p * total + 1, behavior: reduce ? 'auto' : 'smooth'});
+        });
+        dots.appendChild(b);
+        buttons.push(b);
+      })(i);
+    }
+
+    function setIndex(i){
+      if(i === current) return;
+      current = i;
+      idxEl.textContent = ('0' + (i + 1)).slice(-2);
+      nameEl.textContent = data[i].name;
+      descEl.textContent = data[i].desc;
+      buttons.forEach(function(b, bi){ b.classList.toggle('active', bi === i); });
+    }
+    function progress(){
+      var total = sec.offsetHeight - window.innerHeight;
+      if(total <= 0) return 0;
+      return clamp(-sec.getBoundingClientRect().top / total, 0, 1);
+    }
+    function update(){
+      if(reduce){ setIndex(0); return; }
+      var p = progress();
+      sec.style.setProperty('--p', p.toFixed(4));
+      var rot = p * 360;
+      ring.style.setProperty('--rot', rot.toFixed(2) + 'deg');
+      bar.style.width = (p * 100).toFixed(2) + '%';
+      setIndex(((N - Math.round(rot / 60)) % N + N) % N);
+    }
+    function request(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){ ticking = false; update(); });
+    }
+    setIndex(0);
+    if(reduce) return;
+    window.addEventListener('scroll', request, {passive:true});
+    window.addEventListener('resize', request);
+    update();
+  }
+
+  
+/* ---------- 光标粒子拖尾 ---------- */
+  function initCursorTrail(){
+    if(reduce) return;
+    if(!window.matchMedia || !window.matchMedia('(pointer:fine)').matches) return;
+    var cv = document.getElementById('cursorTrail'); if(!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'); if(!ctx) return;
+    var w = 0, h = 0, dpr = 1, parts = [], last = null, running = false, raf = 0;
+
+    function resize(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function rand(a, b){ return a + Math.random() * (b - a); }
+    function spawn(x, y, dx, dy){
+      if(parts.length > 70) parts.shift();
+      parts.push({
+        x: x, y: y,
+        vx: dx * 0.012 + rand(-0.35, 0.35),
+        vy: dy * 0.012 + rand(-0.45, 0.2),
+        r: rand(0.6, 1.9),
+        a: rand(0.2, 0.6),
+        hue: Math.random() < 0.18 ? 146 : 36
+      });
+    }
+    function frame(){
+      if(!parts.length){
+        running = false;
+        ctx.clearRect(0, 0, w, h);
+        return;
+      }
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for(var i=parts.length-1;i>=0;i--){
+        var p = parts[i];
+        p.x += p.vx; p.y += p.vy;
+        p.vx *= 0.965; p.vy = p.vy * 0.965 + 0.006;
+        p.a *= 0.94;
+        if(p.a < 0.02 || p.x < -20 || p.x > w+20 || p.y < -20 || p.y > h+20){
+          parts.splice(i,1); continue;
+        }
+        ctx.beginPath();
+        ctx.fillStyle = 'hsla(' + p.hue + ',92%,68%,' + p.a + ')';
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start(){
+      if(running) return;
+      running = true;
+      raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener('pointermove', function(e){
+      if(e.pointerType && e.pointerType !== 'mouse') return;
+      var x = e.clientX, y = e.clientY;
+      if(!last){ last = {x:x, y:y}; return; }
+      var dx = x - last.x, dy = y - last.y;
+      var dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist < 6) return;
+      var steps = Math.min(4, Math.max(1, Math.ceil(dist / 13)));
+      for(var i=1;i<=steps;i++){
+        var t = i / steps;
+        spawn(last.x + dx*t, last.y + dy*t, dx, dy);
+      }
+      last = {x:x, y:y};
+      start();
+    }, {passive:true});
+    window.addEventListener('resize', resize);
+    resize();
+  }
+
+  /* ---------- 尾声背景视差 ---------- */
+  function initParallax(){
+    if(reduce) return;
+    var bg = document.querySelector('.epi-bg'); if(!bg) return;
+    var ticking = false;
+    function update(){
+      var rect = bg.parentElement.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if(rect.bottom < -240 || rect.top > vh + 240) return;
+      var p = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+      bg.style.transform = 'translate3d(0,' + ((p - 0.5) * 48).toFixed(2) + 'px,0) scale(1.06)';
+    }
+    function request(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){ ticking = false; update(); });
+    }
+    window.addEventListener('scroll', request, {passive:true});
+    window.addEventListener('resize', request);
+    update();
+  }
+
+
+  /* ---------- 开场动画 ---------- */
+  function initBoot(){
+    var boot = document.getElementById('boot');
+    if(!boot){ document.body.classList.add('booted'); window.__INTRO_DONE = true; return; }
+    var skip = document.getElementById('bootSkip');
+    var pct = document.getElementById('bootPct');
+    var status = document.getElementById('bootStatus');
+    var noIntro = /(?:^|[?&])nointro=1/.test(location.search);
+    function finish(){
+      if(!boot || boot.classList.contains('done')) return;
+      boot.classList.add('done');
+      document.body.classList.remove('is-booting');
+      document.body.classList.add('booted');
+      window.__INTRO_DONE = true;
+      setTimeout(function(){ if(boot.parentNode) boot.parentNode.removeChild(boot); }, 760);
+    }
+    if(reduce || noIntro){ finish(); return; }
+    window.__INTRO_DONE = false;
+    document.body.classList.add('is-booting');
+    var msgs = ['载入能源数据…','校准一度电的账本…','布置风车与星空…','准备完成'];
+    var t0 = performance.now(), dur = 1700;
+    function tick(t){
+      var k = Math.min(1, (t - t0) / dur);
+      if(pct) pct.textContent = ('0' + Math.round(k * 100)).slice(-2);
+      if(status) status.textContent = msgs[Math.min(msgs.length - 1, Math.floor(k * msgs.length))];
+      if(k < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    var timer = setTimeout(finish, 1950);
+    if(skip) skip.addEventListener('click', function(){ clearTimeout(timer); finish(); });
+  }
+
+  /* ---------- 影像间奏视差 ---------- */
+  function initBands(){
+    if(reduce) return;
+    var bands = Array.prototype.slice.call(document.querySelectorAll('.photo-band'));
+    if(!bands.length) return;
+    var ticking = false;
+    function update(){
+      var vh = window.innerHeight;
+      bands.forEach(function(b){
+        var r = b.getBoundingClientRect();
+        if(r.bottom < -160 || r.top > vh + 160) return;
+        var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+        b.style.setProperty('--bp', p.toFixed(3));
+      });
+    }
+    function request(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){ ticking = false; update(); });
+    }
+    window.addEventListener('scroll', request, {passive:true});
+    window.addEventListener('resize', request);
+    update();
+  }
+
+  /* ---------- 影像档案灯箱 ---------- */
+  function initGallery(){
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.gallery-card'));
+    var lb = document.getElementById('lightbox');
+    if(!cards.length || !lb) return;
+    var img = document.getElementById('lightboxImg');
+    var title = document.getElementById('lightboxTitle');
+    var credit = document.getElementById('lightboxCredit');
+    var closeBtn = document.getElementById('lightboxClose');
+    var lastFocus = null;
+    function open(card){
+      lastFocus = card;
+      var bg = getComputedStyle(card.querySelector('.gallery-photo')).backgroundImage;
+      var m = /url\(["']?(.*?)["']?\)/.exec(bg);
+      if(m && m[1]) img.src = m[1];
+      var t = card.getAttribute('data-title') || '';
+      var c = card.getAttribute('data-credit') || '';
+      var src = card.getAttribute('data-source') || '';
+      img.alt = t;
+      title.textContent = t;
+      credit.innerHTML = c + (src ? ' · <a href="' + src + '" target="_blank" rel="noopener">原始文件</a>' : '');
+      lb.hidden = false;
+      document.body.classList.add('lightbox-open');
+      closeBtn.focus();
+    }
+    function close(){
+      lb.hidden = true;
+      document.body.classList.remove('lightbox-open');
+      img.removeAttribute('src');
+      if(lastFocus) lastFocus.focus();
+    }
+    cards.forEach(function(card){
+      card.addEventListener('click', function(){ open(card); });
+      card.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(card); }
+      });
+    });
+    closeBtn.addEventListener('click', close);
+    lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) close(); });
+    var credits = document.getElementById('galleryCreditsBtn');
+    if(credits) credits.addEventListener('click', function(){
+      var b = document.getElementById('imageCreditsBtn');
+      if(b) b.click();
+    });
+  }
+
+
+  /* ---------- 文字浮现（少量、不同方式） ---------- */
+  function initTextReveal(){
+    var els = [];
+    function add(el, mode){
+      if(!el) return;
+      el.setAttribute('data-reveal', mode);
+      els.push(el);
+    }
+    add(document.querySelector('#prologue .sec-title'), 'mask');
+    add(document.querySelector('#ch1 .sec-title'), 'rise');
+    add(document.querySelector('#ch4 .sec-title'), 'blur');
+    add(document.querySelector('#gallery .sec-title'), 'track');
+    Array.prototype.forEach.call(document.querySelectorAll('.photo-band blockquote'), function(el){ add(el, 'mask'); });
+    add(document.querySelector('.finale-title'), 'blur');
+    if(reduce){ els.forEach(function(el){ el.classList.add('is-in'); }); return; }
+    if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+    function sweep(){
+      var vh = window.innerHeight;
+      els.forEach(function(el){
+        if(el.classList.contains('is-in')) return;
+        var r = el.getBoundingClientRect();
+        if(r.top < vh * 0.92 && r.bottom > 0){ el.classList.add('is-in'); io.unobserve(el); }
+      });
+    }
+    window.addEventListener('scroll', sweep, {passive:true});
+    window.addEventListener('resize', sweep);
+    setTimeout(sweep, 260);
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot(){
+    initScroll();
+    initReveal();
+    initEmbers();
+    initMorph();
+    initLab();
+    initBoot();
+    initTextReveal();
+    initBands();
+    initMixChart();
+    initLife();
+    initCarbon();
+    initGame();
+    initQuiz();
+    initArchive();
+    initChat();
+    initWind();
+    initPledge();
+    initOrbit();
+    initGallery();
+    initCursorTrail();
+    initParallax();
+    initDemo();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+
+<div style="position:fixed;left:14px;bottom:14px;z-index:999;font-family:Consolas,monospace;font-size:10px;letter-spacing:.08em;color:#e7b45a;background:rgba(10,12,9,.92);border:1px solid rgba(231,180,90,.35);padding:6px 10px">v0.1 · 骨架快照</div>
+</body>
+</html>
